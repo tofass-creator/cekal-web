@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KOVOVÝROBA ČEKAL s.r.o. | Precizní kovovýroba Pelhřimov</title>
+<meta name="description" content="Laserové řezání, CNC ohraňování a obrábění, robotické svařování, tryskání a mokré lakování. Kovovýroba Pelhřimov, Vysočina. Export do Německa a Dánska.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout concept: multi-page app (hash router), colourful light/dark industrial UI, each service owns a colour */
+:root{
+  --bg:#f4f6fc; --bg2:#ffffff; --bg3:#e9edf8; --ink:#0c1230; --ink2:#444c70; --ink3:#7a82a6; --line:#dde2f1;
+  --blue:#2e5bff; --violet:#7a4dff; --orange:#ff6a2b; --teal:#00b894; --amber:#f5a300; --pink:#ff3d81;
+  --grad:linear-gradient(115deg,var(--blue),var(--violet) 50%,var(--pink));
+  --shadow:0 1px 2px rgba(12,18,48,.05),0 14px 36px -12px rgba(12,18,48,.16);
+  --blob:.32; --r:20px; --maxw:1220px;
+  --display:"Space Grotesk",Inter,"Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#090c1f; --bg2:#10143a; --bg3:#181d4b; --ink:#f0f2ff; --ink2:#b3b9dc; --ink3:#7d85b2; --line:#252b5e;
+    --blue:#6e8dff; --violet:#9b79ff; --orange:#ff8a57; --teal:#2fd9b3; --amber:#ffc247; --pink:#ff6aa0;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 18px 40px -14px rgba(0,0,0,.6); --blob:.5; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#090c1f; --bg2:#10143a; --bg3:#181d4b; --ink:#f0f2ff; --ink2:#b3b9dc; --ink3:#7d85b2; --line:#252b5e;
+  --blue:#6e8dff; --violet:#9b79ff; --orange:#ff8a57; --teal:#2fd9b3; --amber:#ffc247; --pink:#ff6aa0;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 18px 40px -14px rgba(0,0,0,.6); --blob:.5; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3,h4{font-family:var(--display);letter-spacing:-.02em;line-height:1.08;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:clamp(2.3rem,5.4vw,4.3rem);font-weight:700}
+h2{font-size:clamp(1.8rem,3.4vw,2.7rem);font-weight:700}
+h3{font-size:1.2rem;font-weight:600}
+p{margin:0 0 1em}
+.wrap{max-width:var(--maxw);margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.sec{padding:84px 0}
+.lead{font-size:1.12rem;color:var(--ink2);max-width:680px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--c,var(--blue));margin-bottom:14px}
+.eyebrow::before{content:"";width:22px;height:2px;background:currentColor;border-radius:2px}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ico{width:1.35em;height:1.35em;flex:none}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 60%,transparent);outline-offset:2px;border-radius:6px}
+
+/* buttons / chips */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 24px;border-radius:14px;font-weight:650;font-size:.98rem;border:1.5px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn-p{background:var(--grad);background-size:140% 100%;color:#fff;box-shadow:0 10px 26px -8px color-mix(in srgb,var(--violet) 70%,transparent)}
+.btn-p:hover{background-position:100% 0}
+.btn-g{background:var(--bg2);border-color:var(--line);color:var(--ink)}
+.btn-g:hover{border-color:var(--ink)}
+.btn-sm{padding:10px 16px;font-size:.88rem;border-radius:11px}
+.chip{border:1.5px solid var(--line);background:var(--bg2);padding:9px 16px;border-radius:99px;font-weight:600;font-size:.88rem;cursor:pointer;transition:.18s;display:inline-flex;align-items:center;gap:8px}
+.chip:hover{border-color:var(--c,var(--ink))}
+.chip.on{background:var(--c,var(--ink));border-color:var(--c,var(--ink));color:#fff}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border-radius:99px;background:var(--bg2);border:1px solid var(--line);font-size:.84rem;font-weight:600;color:var(--ink2)}
+.status i{width:9px;height:9px;border-radius:50%;background:var(--ink3);display:inline-block}
+.status.open i{background:var(--teal);box-shadow:0 0 0 0 var(--teal);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
+
+/* header */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:60;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(16px) saturate(1.6);-webkit-backdrop-filter:blur(16px) saturate(1.6);border-bottom:1px solid transparent;transition:border-color .2s}
+header.top.sc{border-color:var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:70;background:var(--bg)}
+.prog{position:fixed;left:0;top:0;height:3px;width:0;background:var(--grad);z-index:80}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;height:70px}
+.brand{display:flex;align-items:center;gap:11px;font-family:var(--display);font-weight:700;font-size:1.05rem;letter-spacing:.01em}
+.logo{width:38px;height:38px;border-radius:11px;background:var(--grad);display:grid;place-items:center;color:#fff;box-shadow:0 8px 18px -6px color-mix(in srgb,var(--violet) 70%,transparent)}
+.logo svg{width:22px;height:22px}
+.brand small{display:block;font-family:Inter,sans-serif;font-weight:600;font-size:.6rem;letter-spacing:.2em;color:var(--ink3);margin-top:1px}
+nav.main{display:flex;gap:2px}
+nav.main a{padding:9px 13px;border-radius:10px;font-weight:600;font-size:.92rem;color:var(--ink2);transition:.15s}
+nav.main a:hover{background:var(--bg3);color:var(--ink)}
+nav.main a.on{background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue)}
+.tools{display:flex;gap:8px;align-items:center}
+.sq{width:40px;height:40px;border-radius:11px;border:1px solid var(--line);background:var(--bg2);cursor:pointer;display:grid;place-items:center}
+.sq:hover{border-color:var(--ink)}
+.lang{display:flex;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:var(--bg2)}
+.lang button{border:0;background:none;padding:9px 11px;font-weight:700;font-size:.78rem;cursor:pointer;color:var(--ink3)}
+.lang button.on{background:var(--ink);color:var(--bg)}
+.burger{display:none}
+
+/* views */
+#view{min-height:70vh}
+#view.enter{animation:enter .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .7s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:56px 0 72px}
+.mesh{position:absolute;inset:0;pointer-events:none}
+.mesh i{position:absolute;border-radius:50%;filter:blur(80px);opacity:var(--blob);animation:drift 16s ease-in-out infinite alternate}
+.mesh i:nth-child(1){width:440px;height:440px;background:var(--blue);left:-120px;top:-100px}
+.mesh i:nth-child(2){width:400px;height:400px;background:var(--orange);right:8%;top:-40px;animation-delay:-5s}
+.mesh i:nth-child(3){width:380px;height:380px;background:var(--violet);right:-100px;bottom:-120px;animation-delay:-9s}
+.mesh i:nth-child(4){width:320px;height:320px;background:var(--teal);left:30%;bottom:-160px;animation-delay:-3s}
+@keyframes drift{to{transform:translate(60px,40px) scale(1.15)}}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.hero h1{margin:22px 0 22px}
+.hero .lead{margin-bottom:30px}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.trust{display:flex;gap:10px 22px;flex-wrap:wrap;list-style:none;padding:0;margin:34px 0 0;font-size:.88rem;font-weight:600;color:var(--ink2)}
+.trust li{display:flex;gap:8px;align-items:center}
+.trust svg{color:var(--teal)}
+.hero-art{position:relative;aspect-ratio:400/340;max-width:560px;margin-left:auto;width:100%}
+.hero-art>svg{width:100%;height:100%;filter:drop-shadow(0 30px 40px rgba(12,18,48,.25))}
+.plate{fill:url(#metal)}
+.gridl{stroke:rgba(255,255,255,.08);stroke-width:1}
+.ghost{fill:none;stroke:rgba(255,255,255,.18);stroke-width:2.5;stroke-dasharray:6 6}
+.cutline{fill:none;stroke:url(#beam);stroke-width:4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 7s linear infinite}
+.hole{fill:none;stroke:#ffb27a;stroke-width:3;opacity:0;animation:holes 7s linear infinite}
+@keyframes draw{0%{stroke-dashoffset:1}70%,92%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes holes{0%,60%{opacity:0}75%,92%{opacity:1}100%{opacity:0}}
+.spark{fill:#fff;filter:url(#glow)}
+.fchip{position:absolute;display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:13px;background:var(--bg2);border:1px solid var(--line);box-shadow:var(--shadow);font-weight:700;font-size:.82rem;animation:float 5s ease-in-out infinite}
+.fchip i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.fchip:nth-of-type(1){left:-4%;top:12%}
+.fchip:nth-of-type(2){right:-3%;top:26%;animation-delay:-1.5s}
+.fchip:nth-of-type(3){left:2%;bottom:10%;animation-delay:-3s}
+.fchip:nth-of-type(4){right:3%;bottom:4%;animation-delay:-2.2s}
+@keyframes float{50%{transform:translateY(-12px)}}
+
+/* marquee */
+.marq{overflow:hidden;border-block:1px solid var(--line);background:var(--bg2);padding:20px 0;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.track{display:flex;gap:44px;width:max-content;animation:marq 48s linear infinite}
+.marq:hover .track{animation-play-state:paused}
+.track span{font-family:var(--display);font-weight:600;font-size:1.15rem;color:var(--ink3);display:flex;align-items:center;gap:44px;white-space:nowrap}
+.track span::after{content:"";width:8px;height:8px;border-radius:2px;background:var(--c,var(--blue));transform:rotate(45deg)}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* counters */
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.num{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:28px 26px}
+.num b{display:block;font-family:var(--display);font-size:clamp(2.2rem,4vw,3.2rem);line-height:1;background:linear-gradient(120deg,var(--c),color-mix(in srgb,var(--c) 50%,var(--pink)));-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.num span{display:block;margin-top:10px;font-size:.9rem;color:var(--ink2)}
+
+/* cards */
+.glow{position:relative;overflow:hidden}
+.glow::before{content:"";position:absolute;inset:0;background:radial-gradient(380px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--c,var(--blue)) 20%,transparent),transparent 62%);opacity:0;transition:opacity .3s;pointer-events:none}
+.glow:hover::before{opacity:1}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:26px;transition:transform .25s,box-shadow .25s,border-color .25s,opacity .7s,transform .7s}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--c,var(--blue)) 55%,var(--line))}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.svc{display:flex;flex-direction:column;gap:6px;position:relative}
+.ic{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 15%,transparent);color:var(--c);margin-bottom:12px;transition:transform .3s}
+.ic .ico{width:26px;height:26px}
+.svc:hover .ic{transform:rotate(-8deg) scale(1.08)}
+.svc h3{margin:0 0 4px}
+.svc p{color:var(--ink2);font-size:.93rem;margin:0 0 14px}
+.more{margin-top:auto;font-weight:700;font-size:.88rem;color:var(--c)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:38px}
+
+/* route builder */
+.rb{display:grid;grid-template-columns:1fr 1fr;gap:24px;background:var(--bg2);border:1px solid var(--line);border-radius:28px;padding:34px;box-shadow:var(--shadow)}
+.rb .chips{margin:20px 0 6px}
+.rb .chip.on .ico{color:#fff}
+.rb .chip .ico{color:var(--c);width:1.1em;height:1.1em}
+.pipe{background:var(--bg);border-radius:20px;padding:22px;min-height:100%;display:flex;flex-direction:column}
+.pipe ol{list-style:none;margin:0 0 18px;padding:0;position:relative;flex:1}
+.pipe li{display:flex;align-items:center;gap:14px;padding:10px 0;position:relative;animation:pop .45s cubic-bezier(.2,.9,.3,1.2) both}
+.pipe li:not(:last-child)::after{content:"";position:absolute;left:19px;top:50px;height:calc(100% - 28px);width:2px;background:repeating-linear-gradient(var(--line) 0 5px,transparent 5px 10px)}
+.pipe .nd{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.9rem;background:var(--c);color:#fff;flex:none}
+.pipe li b{font-weight:650}
+@keyframes pop{from{opacity:0;transform:translateX(-14px) scale(.96)}}
+.pipe .empty{color:var(--ink3);padding:20px 0}
+.ex{font-size:.8rem;color:var(--ink3)}
+
+/* process */
+.proc{display:grid;grid-template-columns:.9fr 1.1fr;gap:28px;align-items:stretch}
+.ptabs{display:flex;flex-direction:column;gap:8px}
+.ptab{display:flex;gap:14px;align-items:center;text-align:left;padding:15px 18px;border-radius:16px;border:1.5px solid var(--line);background:var(--bg2);cursor:pointer;font-weight:650;transition:.2s}
+.ptab span{width:30px;height:30px;border-radius:50%;background:var(--bg3);display:grid;place-items:center;font-size:.8rem;font-weight:800;color:var(--ink3);flex:none}
+.ptab.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--bg2))}
+.ptab.on span{background:var(--c);color:#fff}
+.ppanel{background:var(--bg2);border:1px solid var(--line);border-radius:26px;padding:38px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.ppanel .big{font-family:var(--display);font-weight:700;font-size:clamp(5rem,12vw,8.5rem);line-height:.85;color:color-mix(in srgb,var(--c) 18%,transparent);position:absolute;right:22px;top:14px}
+.ppanel h3{font-size:1.7rem;position:relative}
+.ppanel p{position:relative;max-width:460px;color:var(--ink2)}
+.pbar{height:4px;background:var(--bg3);border-radius:4px;overflow:hidden;margin-top:22px;position:relative}
+.pbar i{display:block;height:100%;width:0;background:var(--c);animation:fill 6s linear forwards}
+.ppanel.stop .pbar i{animation:none;width:100%}
+@keyframes fill{to{width:100%}}
+.ppanel>*{animation:swap .45s both}
+@keyframes swap{from{opacity:0;transform:translateY(10px)}}
+
+/* strip */
+.strip-wrap{position:relative}
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 0 18px;scrollbar-width:thin}
+.ph{flex:none;width:300px;aspect-ratio:4/3;border-radius:18px;overflow:hidden;scroll-snap-align:start;border:0;padding:0;cursor:zoom-in;position:relative;background:repeating-linear-gradient(135deg,var(--bg3) 0 12px,var(--bg) 12px 24px)}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.ph:hover img{transform:scale(1.07)}
+.ph em{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;color:#fff;font-style:normal;font-weight:650;font-size:.82rem;background:linear-gradient(transparent,rgba(5,8,25,.75));opacity:0;transition:.25s}
+.ph:hover em{opacity:1}
+.arrows{display:flex;gap:8px}
+
+/* CTA */
+.cta-band{position:relative;overflow:hidden;border-radius:30px;padding:56px;background:var(--grad);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+.cta-band::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:rgba(255,255,255,.16);right:-100px;top:-180px;filter:blur(30px);animation:drift 10s ease-in-out infinite alternate}
+.cta-band h2{margin:0 0 8px;position:relative}
+.cta-band p{margin:0;opacity:.9;position:relative}
+.cta-band .btn{background:#fff;color:#1a1f4d;position:relative}
+
+/* page heads */
+.phead{position:relative;overflow:hidden;padding:60px 0 44px}
+.phead .mesh i{opacity:calc(var(--blob) * .8)}
+.phead .wrap{position:relative}
+.crumb{font-size:.85rem;color:var(--ink3);margin-bottom:18px;display:flex;gap:8px;flex-wrap:wrap}
+.crumb a:hover{color:var(--ink)}
+.toolbar{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;margin-bottom:26px}
+.search{position:relative}
+.search input{padding:12px 16px 12px 42px;border:1.5px solid var(--line);border-radius:13px;background:var(--bg2);min-width:280px}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--ink3);width:18px;height:18px}
+.count{color:var(--ink3);font-size:.88rem;margin:0 0 18px}
+.empty-box{display:none;text-align:center;padding:48px;border:2px dashed var(--line);border-radius:var(--r);color:var(--ink3)}
+
+/* detail */
+.dhead{position:relative;overflow:hidden;padding:56px 0 52px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 20%,var(--bg)),var(--bg))}
+.dgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:start}
+.bigic{width:76px;height:76px;border-radius:22px;background:var(--c);color:#fff;display:grid;place-items:center;margin-bottom:22px;box-shadow:0 14px 30px -10px var(--c)}
+.bigic .ico{width:38px;height:38px}
+.checks{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.checks li{display:flex;gap:12px;align-items:flex-start;padding:15px 18px;border-radius:15px;background:var(--bg2);border:1px solid var(--line);font-weight:550}
+.checks svg{color:var(--c);margin-top:3px}
+.pgal{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.pgal .ph{width:auto}
+.pgal .ph:first-child{grid-column:1/-1;aspect-ratio:16/10}
+.artph{aspect-ratio:4/3.2;border-radius:26px;display:grid;place-items:center;color:#fff;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 40%,var(--violet)))}
+.artph .ico{width:34%;height:34%;animation:float 5s ease-in-out infinite}
+.artph::before,.artph::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.14)}
+.artph::before{width:60%;aspect-ratio:1;left:-16%;top:-20%}
+.artph::after{width:48%;aspect-ratio:1;right:-12%;bottom:-18%}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pn a{display:flex;flex-direction:column;gap:4px;padding:22px;border-radius:var(--r);background:var(--bg2);border:1px solid var(--line);transition:.2s}
+.pn a:hover{border-color:var(--c);transform:translateY(-3px)}
+.pn a:last-child{text-align:right}
+.pn small{color:var(--ink3);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.7rem}
+.pn b{font-family:var(--display);font-size:1.15rem}
+
+/* tables, bars, tabs */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--bg2)}
+table{width:100%;border-collapse:collapse;min-width:640px}
+th,td{text-align:left;padding:15px 20px;font-size:.93rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--bg3);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:700;white-space:nowrap}
+.k{display:inline-block;padding:3px 10px;border-radius:8px;margin:2px 5px 2px 0;font-size:.8rem;font-weight:700;background:color-mix(in srgb,var(--c,var(--blue)) 14%,transparent);color:var(--c,var(--blue))}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.tpanel{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.mrow{padding:18px 20px;border-radius:16px;background:var(--bg2);border:1px solid var(--line);margin-bottom:12px}
+.mrow b{display:block;margin-bottom:6px}
+.mrow p{margin:8px 0 0;font-size:.9rem;color:var(--ink2)}
+.cap{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.cap h3{display:flex;gap:10px;align-items:center}
+.cap .tag{font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--c) 15%,transparent);color:var(--c)}
+.bar{margin:12px 0}
+.bar div{display:flex;justify-content:space-between;font-size:.84rem;margin-bottom:5px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.bar div b{color:var(--ink)}
+.bar u{display:block;height:9px;border-radius:9px;background:var(--bg3);overflow:hidden;text-decoration:none}
+.bar u i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 55%,var(--pink)));transition:width 1.3s cubic-bezier(.2,.8,.2,1) .15s}
+.in .bar u i,.bar.in u i{width:var(--w)}
+.bar.over u i{background:var(--pink)}
+
+/* calculators */
+.calc{background:var(--bg2);border:1px solid var(--line);border-radius:26px;padding:32px}
+.calc h3{font-size:1.45rem}
+.fld{margin-bottom:14px}
+.fld label{display:block;font-size:.8rem;font-weight:700;margin-bottom:5px;color:var(--ink2)}
+.fld input,.fld select,.fld textarea{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);transition:.15s}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 18%,transparent)}
+.fld textarea{min-height:120px;resize:vertical}
+.fld.bad input,.fld.bad textarea{border-color:var(--pink)}
+.fld .err{display:none;color:var(--pink);font-size:.8rem;margin-top:4px}
+.fld.bad .err{display:block}
+.frow{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.res{border-radius:18px;padding:18px 20px;margin-top:12px;background:var(--bg);border:1.5px solid var(--line)}
+.res.ok{border-color:color-mix(in srgb,var(--teal) 60%,var(--line))}
+.res.no{border-color:color-mix(in srgb,var(--pink) 60%,var(--line))}
+.rh{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.badge{font-size:.76rem;font-weight:800;padding:4px 11px;border-radius:99px}
+.ok .badge{background:color-mix(in srgb,var(--teal) 20%,transparent);color:var(--teal)}
+.no .badge{background:color-mix(in srgb,var(--pink) 20%,transparent);color:var(--pink)}
+.res small{display:block;color:var(--ink3);margin-top:8px}
+.kg{font-family:var(--display);font-size:3rem;font-weight:700;line-height:1;margin:6px 0}
+.hint{font-size:.82rem;color:var(--ink3)}
+
+/* refs */
+.pgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.pt{padding:20px;min-height:150px;display:flex;flex-direction:column;gap:10px}
+.mono{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-family:var(--display);font-weight:700;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c)}
+.pt b{font-size:.93rem;line-height:1.3}
+.pt span{font-size:.78rem;color:var(--ink3);margin-top:auto}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.gal .ph{width:auto}
+
+/* about */
+.tl{position:relative;margin-left:8px;--p:0}
+.tl::before,.tl::after{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:3px;background:var(--line)}
+.tl::after{background:var(--grad);transform-origin:top;transform:scaleY(var(--p))}
+.ti{position:relative;padding:0 0 38px 40px}
+.ti::before{content:"";position:absolute;left:-8px;top:6px;width:19px;height:19px;border-radius:50%;background:var(--bg);border:4px solid var(--c);z-index:1}
+.ti b{font-family:var(--display);font-size:1.6rem;color:var(--c);display:block}
+.ti p{color:var(--ink2);margin:4px 0 0;max-width:580px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.quote{padding:30px 32px;border-radius:24px;background:var(--bg2);border:1px solid var(--line);font-family:var(--display);font-size:1.35rem;font-weight:600;line-height:1.35;position:relative}
+.quote::before{content:"“";position:absolute;top:-12px;left:20px;font-size:5rem;line-height:1;color:var(--pink);font-family:var(--display)}
+
+/* contact */
+.company{background:linear-gradient(145deg,#161c52,#0c1030);color:#fff;border-radius:26px;padding:34px;position:relative;overflow:hidden}
+.company::after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:var(--violet);filter:blur(80px);opacity:.4;right:-90px;top:-90px}
+.company>*{position:relative}
+.company dl{display:grid;grid-template-columns:auto 1fr;gap:10px 20px;margin:20px 0 0;font-size:.93rem}
+.company dt{color:#9ea6d6}.company dd{margin:0;font-weight:600}
+.company .pill{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.18);color:#fff}
+.cgrid{display:grid;grid-template-columns:1fr 1.15fr;gap:20px}
+.map{border-radius:26px;overflow:hidden;border:1px solid var(--line);min-height:340px;position:relative;background:var(--bg3)}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.map .ml{position:absolute;left:12px;bottom:12px;display:flex;gap:8px}
+.map .ml a{background:var(--bg2);padding:7px 12px;border-radius:10px;font-size:.8rem;font-weight:700;box-shadow:var(--shadow)}
+.dept{padding:22px;transition:.25s}
+.dept.hl{border-color:var(--blue);box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 18%,transparent)}
+.role{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--c)}
+.dept h3{margin:6px 0 12px}
+.cp{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.9rem;padding:4px 0;font-weight:600;color:var(--ink2)}
+.cp a:hover{color:var(--blue)}
+.cp button{border:1px solid var(--line);background:var(--bg);border-radius:8px;font-size:.72rem;font-weight:700;padding:4px 9px;cursor:pointer;color:var(--ink3)}
+.cp button:hover{color:var(--ink);border-color:var(--ink)}
+.cp a{word-break:break-all}
+.who{display:grid;grid-template-columns:1fr 1.3fr;gap:24px;align-items:center;padding:28px;border-radius:24px;background:var(--bg2);border:1px solid var(--line)}
+.fgrid{display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;align-items:start}
+.checks2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ck{display:flex;gap:10px;align-items:center;padding:10px 13px;border:1.5px solid var(--line);border-radius:12px;font-size:.88rem;font-weight:600;cursor:pointer;background:var(--bg);transition:.15s}
+.ck:hover{border-color:var(--ink3)}
+.ck input{accent-color:var(--blue);width:16px;height:16px;margin:0}
+.ck:has(input:checked){border-color:var(--c,var(--blue));background:color-mix(in srgb,var(--c,var(--blue)) 12%,var(--bg))}
+.file{display:block;border:2px dashed var(--line);border-radius:14px;padding:20px;text-align:center;font-weight:600;font-size:.9rem;color:var(--ink2);cursor:pointer;background:var(--bg);transition:.15s}
+.file:hover,.file.drag{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 8%,var(--bg))}
+.file input{display:none}
+.consent{display:flex;gap:10px;font-size:.84rem;color:var(--ink2);align-items:flex-start;margin:6px 0 18px}
+.consent input{margin-top:4px;accent-color:var(--blue)}
+.okp{display:none}
+.okp .big-ok{width:64px;height:64px;border-radius:50%;background:color-mix(in srgb,var(--teal) 20%,transparent);color:var(--teal);display:grid;place-items:center;margin-bottom:16px;animation:pop .6s both}
+.okp pre{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;white-space:pre-wrap;font:inherit;font-size:.86rem;color:var(--ink2);max-height:220px;overflow:auto}
+
+/* footer */
+footer{margin-top:84px;background:#0b0f2c;color:#b7bddf;padding:60px 0 28px;font-size:.92rem}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:34px;padding-bottom:34px;border-bottom:1px solid #222862}
+footer b{display:block;color:#fff;margin-bottom:10px;font-family:var(--display)}
+footer a{display:block;padding:2px 0}
+footer a:hover{color:#fff}
+footer .bot{padding-top:22px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#7d85b2;font-size:.82rem}
+
+/* lightbox & fab */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(6,8,22,.93);display:none;align-items:center;justify-content:center;padding:24px}
+.lb.on{display:flex;animation:enter .25s}
+.lb img{max-width:92vw;max-height:84vh;border-radius:14px}
+.lb button{position:absolute;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:1.4rem;cursor:pointer}
+.lb .x{top:20px;right:20px}.lb .pv{left:18px}.lb .nx{right:18px}
+.lb .cp2{position:absolute;bottom:22px;color:#fff;opacity:.8;font-size:.88rem}
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:55;box-shadow:0 14px 30px -8px rgba(60,40,200,.6);transform:translateY(90px);transition:transform .35s}
+.fab.show{transform:none}
+.fab.hide{display:none}
+
+/* responsive */
+@media(max-width:1060px){
+  .hero-grid,.dgrid,.tpanel,.about,.cgrid,.fgrid,.proc,.rb,.who{grid-template-columns:1fr}
+  .hero-art{margin:10px auto 0;max-width:480px}
+  .grid3{grid-template-columns:repeat(2,1fr)}
+  .pgrid{grid-template-columns:repeat(3,1fr)}
+  .nums{grid-template-columns:repeat(2,1fr)}
+  .gal{grid-template-columns:repeat(3,1fr)}
+  footer .cols{grid-template-columns:1fr 1fr}
+}
+@media(max-width:900px){
+  .burger{display:grid}
+  nav.main{position:fixed;left:0;right:0;top:calc(70px + env(safe-area-inset-top,0px));background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;padding:12px max(18px,env(safe-area-inset-left,0px)) 20px;transform:translateY(-130%);opacity:0;transition:.3s;pointer-events:none;z-index:59}
+  nav.main.open{transform:none;opacity:1;pointer-events:auto}
+  nav.main a{padding:14px}
+  .nav .btn{display:none}
+}
+@media(max-width:620px){
+  .sec{padding:56px 0}
+  .grid3,.grid2,.checks2,.pn{grid-template-columns:1fr}
+  .pgrid{grid-template-columns:repeat(2,1fr)}
+  .gal{grid-template-columns:repeat(2,1fr);gap:8px}
+  .nums{gap:10px}.num{padding:20px 16px}
+  .rb,.calc,.ppanel{padding:22px}
+  .cta-band{padding:34px 24px}
+  .search input{min-width:0;width:100%}.search{width:100%}
+  .brand small{display:none}
+  .ph{width:240px}
+  footer .cols{grid-template-columns:1fr}
+  .fchip{font-size:.72rem;padding:7px 10px}
+  .pn a:last-child{text-align:left}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+  .rv{opacity:1;transform:none}
+  .bar u i{width:var(--w)}
+  .cutline{stroke-dashoffset:0}
+}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<header class="top" id="hdr">
+  <div class="wrap nav">
+    <a class="brand" href="#/" aria-label="KOVOVÝROBA ČEKAL s.r.o.">
+      <span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M4 19V5l8 7 8-7v14"/></svg></span>
+      <span>KOVOVÝROBA ČEKAL<small>PELHŘIMOV · VYSOČINA</small></span>
+    </a>
+    <nav class="main" id="nav" aria-label="Navigace"></nav>
+    <div class="tools">
+      <div class="lang" role="group" aria-label="Jazyk / Language"><button data-lang="cs" type="button">CZ</button><button data-lang="en" type="button">EN</button></div>
+      <button class="sq" data-theme-toggle type="button" aria-label="Světlý / tmavý režim" id="themebtn"></button>
+      <a class="btn btn-p btn-sm" id="navcta" href="#/kontakt/poptavka"></a>
+      <button class="sq burger" data-burger type="button" aria-label="Menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="view"></main>
+<footer id="foot"></footer>
+<a class="btn btn-p fab" id="fab" href="#/kontakt/poptavka"></a>
+<div class="lb" id="lb" role="dialog" aria-modal="true"><button class="x" data-lbx aria-label="Close">✕</button><button class="pv" data-lbp aria-label="Previous">‹</button><img id="lbi" alt=""><button class="nx" data-lbn aria-label="Next">›</button><div class="cp2" id="lbc"></div></div>
+
+<script>
+(function(){
+"use strict";
+var B="https://kovovyrobacekal.cz/application/files/";
+var lang="cs",theme="";
+try{lang=localStorage.getItem("kc_lang")||"cs";theme=localStorage.getItem("kc_theme")||"";}catch(e){}
+if(lang!=="en")lang="cs";
+if(theme==="light"||theme==="dark")document.documentElement.setAttribute("data-theme",theme);
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var t=function(cs,en){return lang==="en"?en:cs},L=function(o){return o[lang]};
+var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- ICONS ---------- */
+var ICO={
+ laser:'<path d="M4 20 13 11"/><path d="M17 3v5M14.5 5.5h5"/><path d="M19 13v3M17.5 14.5h3"/>',
+ bend:'<path d="M3 19h9l9-12"/><path d="M12 19v-4"/>',
+ cnc:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/>',
+ robot:'<path d="M5 21h7M8.5 21v-7l6-6"/><circle cx="15.5" cy="7" r="2"/><path d="M17.5 7.5 21 10M21 10v5"/>',
+ weld:'<path d="M12 2.5l2.1 6.2 6.4.5-5 3.9 1.7 6.4L12 16l-5.2 3.5 1.7-6.4-5-3.9 6.4-.5z"/>',
+ fixt:'<path d="M4 4h7v7H4zM13 4h7v7h-7zM13 13h7v7h-7z"/>',
+ blast:'<path d="M3 8h6M3 12h8M3 16h6"/><path d="M13 6l8 6-8 6z"/>',
+ paint:'<path d="M12 3c4 5 6.5 8 6.5 11.2a6.5 6.5 0 0 1-13 0C5.5 11 8 8 12 3z"/>',
+ cut:'<circle cx="6" cy="6.5" r="2.5"/><circle cx="6" cy="17.5" r="2.5"/><path d="M8 8l12 9M8 16 20 7"/>',
+ sale:'<path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5zM3 7.5l9 4.5 9-4.5M12 12v9"/>',
+ repair:'<path d="M14.5 5.5a4.5 4.5 0 0 0-5.7 5.7L3.5 16.5a2 2 0 0 0 3 3l5.3-5.3a4.5 4.5 0 0 0 5.7-5.7l-2.8 2.8-2.2-.6-.6-2.2z"/>',
+ parts:'<path d="M3 21V10l6 3.5V10l6 3.5V5h6v16z"/>',
+ asm:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><rect x="8" y="8" width="8" height="8" rx="2"/>',
+ ship:'<path d="M2 6h12v10H2zM14 10h4l3 3v3h-7z"/><circle cx="6.5" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/>',
+ ok:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+ search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/>',
+ moon:'<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>'
+};
+function svg(k,c){return '<svg class="ico '+(c||'')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICO[k]+'</svg>';}
+
+/* ---------- DATA ---------- */
+var CATS=[
+ {id:"all",c:"--ink",cs:"Vše",en:"All"},
+ {id:"sheet",c:"--blue",cs:"Plech",en:"Sheet metal"},
+ {id:"machining",c:"--violet",cs:"Obrábění",en:"Machining"},
+ {id:"welding",c:"--orange",cs:"Svařování",en:"Welding"},
+ {id:"surface",c:"--teal",cs:"Povrchová úprava",en:"Surface finish"},
+ {id:"material",c:"--amber",cs:"Materiál",en:"Material"},
+ {id:"service",c:"--pink",cs:"Opravy a výroba dílů",en:"Repairs & parts"}
+];
+function catColor(id){for(var i=0;i<CATS.length;i++)if(CATS[i].id===id)return CATS[i].c;return "--blue";}
+var P={
+ cnc:["4916/3110/6606/CNC_soustruh_1.jpg","9716/3110/6608/CNC_soustruh_2.jpg","1216/3110/6610/Horizontalni_vyvrtavacka.jpg","9316/3110/6612/Obrabeni.jpg","1916/3110/6614/Obrabeni_1.jpg","8116/3110/6615/Obrabeni_CNC_horizontalni_vyvrtavacka.jpg","2316/3110/6617/Obrabeni_CNC_soustruh.jpg"],
+ weld:["6616/3110/6744/Obrabeni_svarovani.jpg","3716/3110/6745/Svarovaci_polohovadlo.jpg","2416/3110/6749/Svarovaci_polohovadlo_2.jpg","6616/3110/6751/Svarovaci_polohvadlo_3.jpg","1416/3110/6753/Svarovani.jpg","1716/3110/6754/Svarovani_dilu.jpg"],
+ blast:["9816/3110/6828/Tryskac.jpg","6516/3110/6829/Tryskac_2.jpg","3316/3110/6831/tryskani.jpg","7316/3110/6833/tryskani_2.jpg"],
+ paint:["4616/3110/6432/lakovani_1.jpg","3016/3110/6433/Lakovani.jpg","4716/3110/6436/Lakovna.jpg","9416/3110/6437/Lakovna_2.jpg"],
+ cut:["1416/3110/6975/Deleni_hydraulicke_nuzky_na_plech.jpg","8216/3110/6976/Deleni_1.jpg","3216/3110/6978/Deleni_prostrihovadlo.jpg","6316/3110/6980/Deleni_prostrihovani.jpg"],
+ sale:["7416/3110/7044/Prodej_2.jpg","6216/3110/7046/Prodej_3.jpg","4516/3110/7048/Prodej_materialu.jpg"],
+ repair:["2016/3248/1340/IMG_1227.jpg","6916/3248/1337/IMG_1059.jpg","8016/3248/1335/IMG_1062.jpg"]
+};
+var GAL=[
+ {id:"agri",cs:"Díly zemědělských strojů",en:"Agricultural machine parts",f:["1616/3332/7932/1.JPG","4416/3332/7934/2.JPG","5016/3332/7935/3.JPG","3516/3332/7937/4.JPG","6916/3332/7938/5.JPG","1316/3332/7939/6.JPG","4516/3332/7941/7.JPG","5816/3332/7943/8.JPG","1416/3332/7946/9.JPG","4616/3332/7948/10.JPG","1116/3332/7950/11.JPG"]},
+ {id:"constr",cs:"Díly stavebních strojů",en:"Construction machine parts",f:["9416/3332/7889/1.JPG","3916/3332/7890/2.JPG","2616/3332/7892/3.JPG","4916/3332/7893/4.JPG"]},
+ {id:"cnc",cs:"CNC obrábění dílů",en:"CNC machined parts",f:["8816/3332/7839/1.JPG","8416/3332/7840/2.JPG","5816/3332/7842/3.JPG","4916/3332/7843/4.jpg","8916/3332/7844/5.jpg","2816/3332/7846/6.jpg","1316/3332/7847/7.jpg","4516/3332/7848/8.jpg"]},
+ {id:"fix",cs:"Svařovací přípravky",en:"Welding fixtures",f:["6516/3332/7998/2.JPG","1416/3332/8000/1.JPG","3416/3332/8001/3.JPG"]},
+ {id:"fork",cs:"Drapákové vidle",en:"Grapple forks",f:["3116/3248/9517/vidle2.jpg","4416/3248/9519/vidle1.jpg","4216/3248/9521/vidle3.jpg","8316/3248/9523/vidle4.jpg","2216/3248/9525/vidle5.jpg","4616/3248/9527/vidle6.jpg"]},
+ {id:"bucket",cs:"Multilopaty",en:"Multi-purpose buckets",f:["3016/3248/9348/l2.jpg","7616/3248/9350/l1.jpg","3716/3248/9353/l3.jpg","7316/3248/9354/l4.jpg","6916/3248/9356/l5.jpg","1916/3248/9359/l6.jpg"]}
+];
+var SERVICES=[
+ {id:"laser",cat:"sheet",ico:"laser",ph:[],
+  cs:{t:"Laserové řezání plechů",d:"Přesné řezání plechů podle výkresů a výrobní dokumentace jako základ pro tváření, svařování i povrchovou úpravu.",b:["Řezání dle výkresů a CAD podkladů","Navazuje na ohraňování a svařování","Parametry stroje sdělíme na vyžádání"]},
+  en:{t:"Laser cutting of sheet metal",d:"Precise cutting of sheet metal from drawings and production documentation, the starting point for forming, welding and finishing.",b:["Cutting from drawings and CAD files","Feeds into bending and welding","Machine specifications on request"]},
+  kw:"laser řezání plech cutting sheet"},
+ {id:"bend",cat:"sheet",ico:"bend",ph:[],
+  cs:{t:"CNC ohraňování plechů",d:"Tváření plechů na CNC ohraňovacím lisu pro opakovatelně přesné ohyby kusových dílů i sérií.",b:["Kusová i sériová výroba","Kombinace s řezáním a svařováním","Parametry lisu sdělíme na vyžádání"]},
+  en:{t:"CNC sheet bending",d:"Forming of sheet metal on a CNC press brake for repeatable, accurate bends in one-off parts and series.",b:["One-off and series production","Combined with cutting and welding","Press specifications on request"]},
+  kw:"ohraňování lis bending press brake plech"},
+ {id:"cnc",cat:"machining",ico:"cnc",ph:P.cnc,
+  cs:{t:"CNC obrábění kovů",d:"Obrábění na moderních CNC strojích s inovativními systémy řízení. Zpracujeme i větší série a snížíme výrobní náklady.",b:["Materiály: ocel, nerez, hliník","CNC soustruhy MAS S 80, MOMENTUM 352B, MICROCUT SA48","Horizontální obráběcí centrum FQH 50","Horizontální vyvrtávačka a konvenční stroje"]},
+  en:{t:"CNC machining",d:"Machining on modern CNC machines with innovative control systems. We also handle larger series and reduce production costs.",b:["Materials: steel, stainless steel, aluminium","CNC lathes MAS S 80, MOMENTUM 352B, MICROCUT SA48","Horizontal machining centre FQH 50","Horizontal boring and conventional machines"]},
+  kw:"cnc obrábění soustruh vyvrtávačka fanuc siemens fagor machining lathe boring ocel nerez hliník"},
+ {id:"robot",cat:"welding",ico:"robot",ph:[],
+  cs:{t:"Robotické svařování",d:"Automatizované svařování pro stabilní a opakovatelnou kvalitu při sériové výrobě.",b:["Vhodné pro opakované série","Navazuje na naše svařovací přípravky"]},
+  en:{t:"Robotic welding",d:"Automated welding for consistent, repeatable quality in series production.",b:["Suited to repeat series","Works with our welding fixtures"]},
+  kw:"robotické svařování robot welding automatizace"},
+ {id:"weld",cat:"welding",ico:"weld",ph:P.weld,
+  cs:{t:"Svařování kovů",d:"Svařované díly metodami MIG, MAG, TIG (WIG) a ruční obalovanou elektrodou v oddělených svařovacích boxech.",b:["Ocel, hliník, nerez, litina, ocelolitina","Polohovadla s nosností 2,5 t","Svařovací zdroje CLOSS","Navařování otěruvzdorných materiálů","Svařovna s mostovým jeřábem"]},
+  en:{t:"Metal welding",d:"Welded parts using MIG, MAG, TIG (WIG) and stick electrode methods in separate welding booths.",b:["Steel, aluminium, stainless, cast iron, cast steel","Positioners with 2.5 t capacity","CLOSS welding power sources","Hardfacing with wear-resistant materials","Welding shop with overhead crane"]},
+  kw:"svařování mig mag tig wig elektroda polohovadlo closs welding hliník nerez litina navařování jeřáb"},
+ {id:"fixt",cat:"welding",ico:"fixt",ph:GAL[3].f,
+  cs:{t:"Svařovací přípravky",d:"Návrh a výroba svařovacích přípravků pro přesné a opakovatelné sestavení dílů.",b:["Návrh konstrukce","Výroba na zakázku"]},
+  en:{t:"Welding fixtures",d:"Design and manufacture of welding fixtures for accurate, repeatable assembly of parts.",b:["Design engineering","Made to order"]},
+  kw:"svařovací přípravky přípravek fixtures jig"},
+ {id:"blast",cat:"surface",ico:"blast",ph:P.blast,
+  cs:{t:"Tryskání kovů",d:"Mechanická předúprava povrchu pro následné lakování. Ruční tryskání ocelovou drtí ve vlastním boxu.",b:["Box 9 000 × 4 500 × 3 500 mm","Ocelová drť","Automatický dopravník k rekuperaci abraziva"]},
+  en:{t:"Shot blasting",d:"Mechanical surface preparation prior to painting. Manual blasting with steel grit in our own booth.",b:["Booth 9,000 × 4,500 × 3,500 mm","Steel grit","Automatic conveyor for abrasive recovery"]},
+  kw:"tryskání ocelová drť box blasting shot abrasive předúprava"},
+ {id:"paint",cat:"surface",ico:"paint",ph:P.paint,
+  cs:{t:"Průmyslové mokré lakování",d:"Vysokotlaké statické mokré lakování v kabině Saima, která slouží jako lakovací i sušicí box. Na rozdíl od práškového jde použít na všechny typy povrchů.",b:["Kabina 8 500 × 4 500 × 3 500 mm","Díly do hmotnosti 3,5 t","Barvy akrylátové, epoxidové, polyuretanové, syntetické","Pomůžeme s výběrem typu barvy"]},
+  en:{t:"Industrial wet painting",d:"High-pressure static wet painting in a Saima booth that serves as both paint and drying chamber. Unlike powder coating, it works on all types of surfaces.",b:["Booth 8,500 × 4,500 × 3,500 mm","Parts up to 3.5 t","Acrylic, epoxy, polyurethane, synthetic paints","We help you choose the paint type"]},
+  kw:"lakování mokré lakovací kabina saima akrylát epoxid polyuretan painting coating"},
+ {id:"cut",cat:"sheet",ico:"cut",ph:P.cut,
+  cs:{t:"Dělení materiálů a zakružování",d:"Dělení materiálu na prostřihovacím lisu a pásových pilách. Zakružování profilů a trubek menších rozměrů.",b:["Prostřihovací lis KINGSLAND MULTI 80","Automatická pásová pila PILOUS 330","Pásové pily","Zakružovačka profilů ZOPF ZB 60 M"]},
+  en:{t:"Material cutting and rolling",d:"Cutting on a punching press and band saws. Rolling of smaller profiles and tubes.",b:["Punching press KINGSLAND MULTI 80","Automatic band saw PILOUS 330","Band saws","Profile roller ZOPF ZB 60 M"]},
+  kw:"dělení materiálu zakružování pila kingsland pilous zopf cutting rolling saw"},
+ {id:"sale",cat:"material",ico:"sale",ph:P.sale,
+  cs:{t:"Prodej materiálů",d:"Prodej různých druhů hutního materiálu včetně řezání a stříhání na požadované délky. Prodej otěruvzdorných břitů s výměnou a montáží.",b:["Hutní materiál","Řezání a stříhání na míru","Otěruvzdorné břity včetně montáže"]},
+  en:{t:"Material sales",d:"Sale of various steel mill products, including cutting and shearing to length. Wear-resistant blades with optional replacement and fitting.",b:["Steel mill products","Cut and sheared to length","Wear-resistant blades incl. fitting"]},
+  kw:"prodej materiálu hutní materiál břity otěruvzdorné sale material blades"},
+ {id:"repair",cat:"service",ico:"repair",ph:P.repair,
+  cs:{t:"Opravy a renovace dílů",d:"Opravy a renovace komunálních, lesních, stavebních a zemědělských strojů včetně rotačních a mechanických dílů.",b:["Hřídele, pouzdra, poškozená ramena","Výměna břitů a lopat","Opravy lžic bagrů"]},
+  en:{t:"Repairs and renovation of parts",d:"Repair and renovation of municipal, forestry, construction and agricultural machines, including rotating and mechanical parts.",b:["Shafts, bushings, damaged arms","Replacement of blades and shovels","Excavator bucket repairs"]},
+  kw:"opravy renovace hřídele pouzdra ramena lžíce bagr repair renovation bucket"},
+ {id:"parts",cat:"service",ico:"parts",ph:GAL[4].f.concat(GAL[5].f),
+  cs:{t:"Zámečnické práce a výroba dílů strojů",d:"Zakázková výroba dílů a celků pro zemědělské, lesnické, stavební a komunální stroje a ocelových konstrukcí.",b:["Drapákové vidle a multilopaty","Lopaty na sypký a pevný materiál","Stroje na obdělávání půdy","Ocelové konstrukce"]},
+  en:{t:"Fabrication and machine parts",d:"Made-to-order parts and assemblies for agricultural, forestry, construction and municipal machinery, plus steel structures.",b:["Grapple forks and multi-purpose buckets","Buckets for bulk and solid material","Soil cultivation machinery","Steel structures"]},
+  kw:"zámečnické práce drapákové vidle multilopata lopata ocelové konstrukce zemědělské lesnické stavební komunální grapple fork bucket steel structure"}
+];
+var OPTS=SERVICES.map(function(s){return {id:s.id,cat:s.cat,ico:s.ico,lab:function(){return L(s).t}}}).concat([
+ {id:"asm",cat:"service",ico:"asm",lab:function(){return t("Montáž a kompletace","Assembly")}},
+ {id:"ship",cat:"service",ico:"ship",lab:function(){return t("Doprava na místo určení","Delivery to site")}}
+]);
+function opt(id){for(var i=0;i<OPTS.length;i++)if(OPTS[i].id===id)return OPTS[i];}
+function svcById(id){for(var i=0;i<SERVICES.length;i++)if(SERVICES[i].id===id)return SERVICES[i];}
+var TECH=[
+ {g:"machining",svc:["cnc"],cs:"CNC soustruhy",en:"CNC lathes",eq:["MAS S 80","MOMENTUM 352B","MICROCUT SA48 CNC"],p:{cs:"Řízení FANUC · Siemens · Fagor (soustruh s vodorovným ložem)",en:"FANUC · Siemens · Fagor control (horizontal-bed lathe)"}},
+ {g:"machining",svc:["cnc"],cs:"CNC horizontální obrábění",en:"CNC horizontal machining",eq:["FQH 50"],p:{cs:"Horizontální obráběcí centrum, řízení Siemens",en:"Horizontal machining centre, Siemens control"}},
+ {g:"machining",svc:["cnc"],cs:"Konvenční obrábění",en:"Conventional machining",eq:[],eqt:{cs:"Konvenční stroje",en:"Conventional machines"},p:{cs:"Soustruhy, frézka, vrtačky",en:"Lathes, milling machine, drills"}},
+ {g:"welding",svc:["weld","robot","fixt"],cs:"Svařování",en:"Welding",eq:["CLOSS"],p:{cs:"MIG · MAG · TIG (WIG) · obalená elektroda · polohovadla do 2,5 t · svařovna s mostovým jeřábem",en:"MIG · MAG · TIG (WIG) · stick electrode · positioners up to 2.5 t · welding shop with overhead crane"}},
+ {g:"surface",svc:["blast"],cs:"Tryskání",en:"Shot blasting",eq:[],eqt:{cs:"Tryskací box",en:"Blasting booth"},p:{cs:"9 000 × 4 500 × 3 500 mm · ocelová drť · automatický dopravník (rekuperace abraziva)",en:"9,000 × 4,500 × 3,500 mm · steel grit · automatic conveyor (abrasive recovery)"}},
+ {g:"surface",svc:["paint"],cs:"Lakování",en:"Painting",eq:["Saima"],p:{cs:"Lakovací a sušicí kabina 8 500 × 4 500 × 3 500 mm · díly do 3,5 t · vysokotlaké statické mokré lakování",en:"Paint and drying booth 8,500 × 4,500 × 3,500 mm · parts up to 3.5 t · high-pressure static wet painting"}},
+ {g:"sheet",svc:["cut"],cs:"Dělení materiálu",en:"Material cutting",eq:["KINGSLAND MULTI 80","PILOUS 330"],p:{cs:"Prostřihovací lis · automatická pásová pila · pásové pily",en:"Punching press · automatic band saw · band saws"}},
+ {g:"sheet",svc:["cut"],cs:"Zakružování",en:"Rolling",eq:["ZOPF ZB 60 M"],p:{cs:"Zakružování profilů a trubek menších rozměrů",en:"Rolling of smaller profiles and tubes"}}
+];
+var TGROUPS=[{id:"machining",c:"--violet",cs:"Obrábění",en:"Machining",ph:P.cnc},{id:"welding",c:"--orange",cs:"Svařování",en:"Welding",ph:P.weld},{id:"surface",c:"--teal",cs:"Povrchová úprava",en:"Surface finish",ph:P.blast.concat(P.paint)},{id:"sheet",c:"--blue",cs:"Dělení a tváření",en:"Cutting & forming",ph:P.cut}];
+var EXTRAS=[
+ ["Bezplatná cenová nabídka","Zpracujeme vám nabídku bez závazků.","Free quotation","We prepare your quote at no obligation."],
+ ["Poradenství a konstrukce","Konzultace před realizací a návrh konstrukčního řešení.","Consulting & design","Consultation before production and design proposals."],
+ ["Výrobní dokumentace","Zpracování dokumentace realizované zakázky.","Production documentation","Documentation for each completed order."],
+ ["Výstupní kontrola","Výroba včetně výstupní kontroly.","Final inspection","Production includes final inspection."],
+ ["Povrchová úprava dle přání","Tryskání, lakování i jiné úpravy jednotlivých prvků.","Surface finish to order","Blasting, painting and other treatments per part."],
+ ["Montáž a kompletace","Sestavení a kompletace výrobků.","Assembly","Assembly and completion of products."],
+ ["Doprava na místo určení","Dodáme zakázku přímo k vám.","Delivery to destination","We deliver the order directly to you."],
+ ["Zkušenosti z exportu","Dodávky do Německa a Dánska.","Export experience","Deliveries to Germany and Denmark."]
+];
+var STEPS=[
+ {c:"--blue",cs:["Poptávka","Pošlete výkres, 3D model nebo popis dílu. Stačí rozměry, materiál a množství. Co chybí, doplníme společně."],en:["Inquiry","Send a drawing, 3D model or description. Dimensions, material and quantity are enough. We fill in the rest together."]},
+ {c:"--violet",cs:["Nabídka a poradenství","Bezplatně zpracujeme cenovou nabídku a poradíme s řešením ještě před zahájením výroby."],en:["Quote and advice","We prepare a free quotation and advise on the solution before production starts."]},
+ {c:"--pink",cs:["Konstrukce a dokumentace","Podle potřeby navrhneme vlastní konstrukční řešení a zpracujeme výrobní dokumentaci."],en:["Design and documentation","If needed we propose our own design and prepare the production documentation."]},
+ {c:"--orange",cs:["Výroba","Řezání, ohraňování, obrábění a svařování na našich strojích v obou halách."],en:["Production","Cutting, bending, machining and welding on our machines in both halls."]},
+ {c:"--teal",cs:["Povrch a kontrola","Tryskání a lakování ve vlastních boxech podle přání. Zakázka prochází výstupní kontrolou."],en:["Finish and inspection","Blasting and painting in our own booths as required. Every order goes through final inspection."]},
+ {c:"--amber",cs:["Montáž a doprava","Díly sestavíme, zkompletujeme a dovezeme na místo určení."],en:["Assembly and delivery","We assemble, complete and deliver the parts to the destination."]}
+];
+var TIMELINE=[
+ {y:"1998",c:"--blue",cs:"Tomáš Čekal zakládá firmu v Kojčicích u Pelhřimova. Zakázková výroba plotových modulů, schodišť, menších pojezdových bran a zámečnických prací.",en:"Tomáš Čekal founds the company in Kojčice near Pelhřimov. Made-to-order fence modules, staircases, smaller sliding gates and metalwork."},
+ {y:"2001",c:"--violet",cs:"Přijímáme první zaměstnance. Zákazníků i objemu výroby přibývá.",en:"The first employees join. Customers and production volume keep growing."},
+ {y:"2010",c:"--pink",cs:"Začíná výstavba nové haly v průmyslové zóně v Pelhřimově.",en:"Construction of a new hall in the Pelhřimov industrial zone begins."},
+ {y:"2012",c:"--orange",cs:"Výroba se stěhuje do nových prostor. Přibývají lopaty na sypký a pevný materiál, zemědělské stroje na obdělávání půdy a ocelové konstrukce.",en:"Production moves to the new premises. Buckets for bulk and solid material, soil cultivation machinery and steel structures join the range."},
+ {y:"2013",c:"--teal",cs:"Z fyzické osoby vzniká KOVOVÝROBA ČEKAL s.r.o.",en:"The sole proprietorship becomes KOVOVÝROBA ČEKAL s.r.o."},
+ {y:"2016–17",c:"--amber",cs:"Vzniká druhá hala s tryskacím boxem, lakovacím boxem a svařovnou s mostovým jeřábem. Spolupracujeme s místní střední průmyslovou školou.",en:"A second hall opens with a blasting booth, paint booth and welding shop with overhead crane. We work with the local industrial secondary school."},
+ {y:t("Dnes","Today"),c:"--blue",cs:"Export do Německa a Dánska, další modernizace a automatizace výroby.",en:"Exports to Germany and Denmark, continued modernisation and automation."}
+];
+var VALUES=[
+ {c:"--blue",cs:["Kvalita bez kompromisů","Růst firmy nikdy na úkor kvality."],en:["Uncompromising quality","Growth never at the expense of quality."]},
+ {c:"--violet",cs:["Modernizace a automatizace","Nové stroje s důrazem na bezpečnost, přesnost a kvalitu."],en:["Modernisation and automation","New machines focused on safety, precision and quality."]},
+ {c:"--teal",cs:["Šetrnost k životnímu prostředí","Ekologicky šetrnější technologie."],en:["Environmental care","More environmentally friendly technology."]},
+ {c:"--orange",cs:["Férové vztahy","Důvěra mezi vedením, zaměstnanci i zákazníky."],en:["Fair relationships","Trust between management, staff and customers."]}
+];
+var PARTNERS=[
+ {n:"Bergmann Maschinenbau GmbH & Co. KG",cs:"Německo",en:"Germany"},
+ {n:"DALBO",cs:"Kultivátory a komponenty pro zemědělský průmysl",en:"Cultivators and components for agriculture"},
+ {n:"BEDNAR FMT s.r.o.",cs:"Komponenty pro zemědělský průmysl",en:"Components for agriculture"},
+ {n:"FIA ProTeam s.r.o.",cs:"Strojní součásti a komponenty",en:"Machine parts and components"},
+ {n:"Rozvodí, spol. s r.o.",cs:"",en:""},
+ {n:"Spojené kartáčovny a.s.",cs:"Strojní obrábění součástí a komponentů",en:"Machining of parts and components"},
+ {n:"Manatech",cs:"Adaptéry pro čelní nakladače a traktory",en:"Adapters for front loaders and tractors"},
+ {n:"KAJA a.s.",cs:"",en:""},
+ {n:"VESTAP spol. s r.o.",cs:"",en:""},
+ {n:"MHA, s.r.o.",cs:"",en:""}
+];
+var DEPTS=[
+ {id:"mgmt",c:"--blue",role:{cs:"Vedení společnosti",en:"Management"},n:"Tomáš Čekal",ph:"+420 603 112 797",em:"info@kovovyrobacekal.cz"},
+ {id:"prod",c:"--orange",role:{cs:"Vedoucí výroby",en:"Head of production"},n:"Antonín Cháb",ph:"+420 605 287 059",em:"vyroba@kovovyrobacekal.cz"},
+ {id:"eco",c:"--teal",role:{cs:"Ekonomické oddělení",en:"Accounting"},n:"Romana Čekalová",ph:"+420 739 058 708",em:"cekalova@kovovyrobacekal.cz"},
+ {id:"trade",c:"--pink",role:{cs:"Zahraniční obchod",en:"Foreign trade"},n:"Ing. Adéla Čekalová",ph:"+420 737 626 320",em:"trade@kovovyrobacekal.cz"},
+ {id:"cons1",c:"--violet",role:{cs:"Konstrukce",en:"Design engineering"},n:"Ing. Martin Vítek",ph:"+420 604 220 608",em:"vitek@kovovyrobacekal.cz"},
+ {id:"cons2",c:"--violet",role:{cs:"Konstrukce",en:"Design engineering"},n:"Tomáš Ságl",ph:"+420 736 127 248",em:"konstrukce@kovovyrobacekal.cz"}
+];
+var TOPICS=[
+ {cs:"Poptávka výroby, obecný dotaz",en:"Production inquiry, general question",d:["mgmt"]},
+ {cs:"Termíny a stav zakázky",en:"Lead times and order status",d:["prod"]},
+ {cs:"Výkresy, 3D modely, konstrukce",en:"Drawings, 3D models, design",d:["cons1","cons2"]},
+ {cs:"Fakturace a platby",en:"Invoices and payments",d:["eco"]},
+ {cs:"Zákazník z Německa, Dánska a zahraničí",en:"Customers from Germany, Denmark and abroad",d:["trade"]}
+];
+
+/* ---------- STATE ---------- */
+var routeSel={laser:1,bend:1,weld:1,blast:1,paint:1};
+var ROUTE=["laser","cut","bend","cnc","weld","blast","paint","asm","ship"];
+var rfqSel={};
+var svcCat="all",svcQ="",galCat="all",techTab="machining",procI=0;
+var curGal=[],timers=[];
+var wf={mat:"ocel",shape:"plate",qty:1,v:{L:2000,W:1000,T:10,D:100,S:5,A:50}};
+
+/* ---------- HELPERS ---------- */
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function num(n,d){return Number(n).toLocaleString("cs-CZ",{minimumFractionDigits:d||0,maximumFractionDigits:d||0});}
+function img(u,alt){return '<img loading="lazy" src="'+B+u+'" alt="'+esc(alt||"")+'" onerror="this.style.display=\'none\'">';}
+function phBtn(i,u,cap){return '<button type="button" class="ph rv" style="--d:'+((i%6)*.05)+'s" data-lb="'+i+'" aria-label="'+esc(cap)+'">'+img(u,cap)+'<em>'+esc(cap)+'</em></button>';}
+function setGal(list){curGal=list;}
+
+function svcCard(s,i){
+  var d=L(s);
+  return '<a class="card svc glow rv" href="#/sluzby/'+s.id+'" style="--c:var('+catColor(s.cat)+');--d:'+((i%6)*.06)+'s"><span class="ic">'+svg(s.ico)+'</span><h3>'+d.t+'</h3><p>'+d.d+'</p><span class="more">'+t("Detail služby","Service details")+' →</span></a>';
+}
+function mesh(){return '<div class="mesh"><i></i><i></i><i></i><i></i></div>';}
+function ctaBand(){
+  return '<div class="cta-band rv"><div><h2>'+t("Máte výkres nebo nápad?","Have a drawing or an idea?")+'</h2><p>'+t("Pošlete nám poptávku. Cenovou nabídku zpracujeme zdarma.","Send us an inquiry. The quotation is free of charge.")+'</p></div><a class="btn" href="#/kontakt/poptavka">'+t("Nezávazná poptávka","Request a quote")+' →</a></div>';
+}
+
+/* ---------- PAGES ---------- */
+function pgHome(){
+  var yrs=new Date().getFullYear()-1998;
+  var names=PARTNERS.map(function(p,i){return '<span style="--c:var('+["--blue","--orange","--violet","--teal","--pink"][i%5]+')">'+esc(p.n)+'</span>';}).join("");
+  var feat=SERVICES.filter(function(s){return ["laser","bend","cnc","weld","blast","paint","cut","repair","parts"].indexOf(s.id)>-1;});
+  var strip=GAL[0].f.slice(0,4).map(function(f){return {u:f,cap:L(GAL[0])};}).concat(GAL[4].f.slice(0,2).map(function(f){return {u:f,cap:L(GAL[4])};}),GAL[5].f.slice(0,2).map(function(f){return {u:f,cap:L(GAL[5])};}),GAL[1].f.slice(0,2).map(function(f){return {u:f,cap:L(GAL[1])};}));
+  setGal(strip.map(function(x){return {u:B+x.u,cap:x.cap};}));
+  return ''+
+'<section class="hero">'+mesh()+'<div class="wrap hero-grid">'+
+ '<div><span class="pill status"></span>'+
+ '<h1>'+t('Z oceli vyrábíme díly, které <span class="grad">táhnou pole, lesy i stavby.</span>','We turn steel into parts that <span class="grad">keep fields, forests and building sites moving.</span>')+'</h1>'+
+ '<p class="lead">'+t("Laserové řezání, CNC ohraňování a obrábění, robotické svařování, tryskání a mokré lakování pod jednou střechou. Pro výrobce techniky v Česku, Německu a Dánsku.","Laser cutting, CNC bending and machining, robotic welding, shot blasting and wet painting under one roof. For machinery makers in Czechia, Germany and Denmark.")+'</p>'+
+ '<div class="cta-row"><a class="btn btn-p" href="#/kontakt/poptavka">'+t("Nezávazná poptávka","Request a quote")+' →</a><a class="btn btn-g" href="#/nastroje">'+t("Vyzkoušet nástroje","Try the tools")+'</a></div>'+
+ '<ul class="trust"><li>'+svg("ok")+t("Cenová nabídka zdarma","Free quotation")+'</li><li>'+svg("ok")+t("Výstupní kontrola","Final inspection")+'</li><li>'+svg("ok")+t("Montáž i doprava","Assembly and delivery")+'</li></ul></div>'+
+ '<div class="hero-art">'+
+  '<svg viewBox="0 0 400 340" role="img" aria-label="'+t("Animace laserového řezání dílu","Animation of a part being laser cut")+'">'+
+   '<defs><linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a3170"/><stop offset="1" stop-color="#121744"/></linearGradient>'+
+   '<linearGradient id="beam" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb347"/><stop offset=".5" stop-color="#ff6a2b"/><stop offset="1" stop-color="#ff3d81"/></linearGradient>'+
+   '<filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>'+
+   '<rect class="plate" x="14" y="14" width="372" height="312" rx="26"/>'+
+   '<g class="gridl">'+[60,110,160,210,260,310,360].map(function(x){return '<path d="M'+x+' 14V326"/>';}).join("")+[60,110,160,210,260,310].map(function(y){return '<path d="M14 '+y+'H386"/>';}).join("")+'</g>'+
+   '<path id="part" class="ghost" d="M90 80H250Q300 80 300 130V210Q300 260 250 260H90Z" pathLength="1"/>'+
+   '<path class="cutline" d="M90 80H250Q300 80 300 130V210Q300 260 250 260H90Z" pathLength="1" filter="url(#glow)"/>'+
+   '<circle class="hole" cx="140" cy="130" r="16"/><circle class="hole" cx="140" cy="210" r="16"/><circle class="hole" cx="230" cy="170" r="22"/>'+
+   '<circle class="spark" r="7"><animateMotion dur="7s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;.7;1"><mpath href="#part"/></animateMotion></circle>'+
+  '</svg>'+
+  '<div class="fchip" style="--c:var(--blue)"><i></i>'+t("Laser","Laser")+'</div><div class="fchip" style="--c:var(--violet)"><i></i>CNC</div><div class="fchip" style="--c:var(--orange)"><i></i>'+t("Svařování","Welding")+'</div><div class="fchip" style="--c:var(--teal)"><i></i>'+t("Lakování","Painting")+'</div>'+
+ '</div></div></section>'+
+'<div class="marq" aria-label="'+t("Naši partneři","Our partners")+'"><div class="track"><span>'+t("Spolupracujeme s","We work with")+'</span>'+names+'<span>'+t("Spolupracujeme s","We work with")+'</span>'+names+'</div></div>'+
+'<section class="sec"><div class="wrap"><div class="nums">'+
+ '<div class="num rv" style="--c:var(--blue)"><b data-count="'+yrs+'">'+yrs+'</b><span>'+t("let na trhu, firma založena 1998","years in business, founded 1998")+'</span></div>'+
+ '<div class="num rv" style="--c:var(--orange);--d:.07s"><b data-count="2">2</b><span>'+t("výrobní haly v průmyslové zóně Pelhřimov","production halls in the Pelhřimov industrial zone")+'</span></div>'+
+ '<div class="num rv" style="--c:var(--teal);--d:.14s"><b>DE · DK</b><span>'+t("export do Německa a Dánska","exports to Germany and Denmark")+'</span></div>'+
+ '<div class="num rv" style="--c:var(--pink);--d:.21s"><b data-count="3.5" data-dec="1" data-suf=" t">3,5 t</b><span>'+t("maximální hmotnost lakovaného dílu","maximum weight of a painted part")+'</span></div>'+
+'</div></div></section>'+
+'<section class="sec" style="padding-top:0"><div class="wrap"><div class="sec-head rv"><div><span class="eyebrow">'+t("Služby","Services")+'</span><h2>'+t("Vše, co z plechu a oceli potřebujete.","Everything you need from sheet and steel.")+'</h2></div><a class="btn btn-g" href="#/sluzby">'+t("Všech 12 služeb","All 12 services")+' →</a></div><div class="grid3">'+feat.map(svcCard).join("")+'</div></div></section>'+
+'<section class="sec" style="padding-top:0"><div class="wrap"><div class="rb rv" id="rb"></div></div></section>'+
+'<section class="sec" style="padding-top:0"><div class="wrap"><div class="sec-head rv"><div><span class="eyebrow" style="--c:var(--orange)">'+t("Jak spolupracujeme","How we work")+'</span><h2>'+t("Od poptávky po dodání na místo.","From inquiry to delivery on site.")+'</h2></div></div><div class="proc rv" id="proc"></div></div></section>'+
+'<section class="sec" style="padding-top:0"><div class="wrap"><div class="sec-head rv"><div><span class="eyebrow" style="--c:var(--pink)">'+t("Z naší výroby","From our shop floor")+'</span><h2>'+t("Díly, které opouštějí halu.","Parts leaving the hall.")+'</h2></div><div class="arrows"><button class="sq" data-strip="-1" aria-label="←">←</button><button class="sq" data-strip="1" aria-label="→">→</button><a class="btn btn-g" href="#/reference">'+t("Reference","References")+'</a></div></div><div class="strip-wrap"><div class="strip" id="strip">'+curGal.map(function(g,i){return phBtn(i,g.u.replace(B,""),g.cap);}).join("")+'</div></div></div></section>'+
+'<section class="wrap">'+ctaBand()+'</section>';
+}
+
+function pgServices(){
+  return ''+
+'<section class="phead">'+mesh()+'<div class="wrap"><span class="eyebrow">'+t("Služby a výroba","Services and production")+'</span><h1>'+t("Kompletní zpracování kovů.","Complete metal processing.")+'</h1><p class="lead">'+t("Od řezání a tváření přes obrábění a svařování po povrchovou úpravu a montáž. Filtrujte podle oboru nebo hledejte konkrétní technologii.","From cutting and forming through machining and welding to surface finishing and assembly. Filter by area or search for a specific technology.")+'</p></div></section>'+
+'<section class="wrap" style="padding-bottom:20px"><div class="toolbar"><div class="chips" id="chips"></div><label class="search">'+svg("search")+'<input type="search" id="q" placeholder="'+t("Hledat službu, materiál, stroj…","Search service, material, machine…")+'" aria-label="'+t("Hledat","Search")+'" value="'+esc(svcQ)+'"></label></div><p class="count" id="cnt"></p><div class="grid3" id="sg"></div><div class="empty-box" id="se">'+t("Nic nenalezeno. Zkuste jiný výraz nebo nám napište, rádi poradíme.","Nothing found. Try another term or write to us, we are happy to advise.")+'</div></section>'+
+'<section class="sec"><div class="wrap"><div class="sec-head rv"><div><span class="eyebrow" style="--c:var(--teal)">'+t("U každé zakázky","With every order")+'</span><h2>'+t("Co dostanete navíc.","What you get on top.")+'</h2></div></div><div class="grid2 ex4">'+EXTRAS.map(function(e,i){var c=["--blue","--violet","--pink","--orange","--teal","--amber","--blue","--violet"][i];return '<div class="card rv" style="--c:var('+c+');--d:'+(i%2*.06)+'s;display:flex;gap:16px;align-items:flex-start"><span class="ic" style="margin:0;flex:none">'+svg("ok")+'</span><div><h3 style="margin:0 0 4px">'+(lang==="en"?e[2]:e[0])+'</h3><p style="margin:0;color:var(--ink2);font-size:.93rem">'+(lang==="en"?e[3]:e[1])+'</p></div></div>';}).join("")+'</div></div></section>'+
+'<section class="wrap">'+ctaBand()+'</section>';
+}
+
+function pgDetail(id){
+  var s=svcById(id);if(!s)return pgServices();
+  var d=L(s),c="var("+catColor(s.cat)+")";
+  var idx=SERVICES.indexOf(s),prev=SERVICES[(idx-1+SERVICES.length)%SERVICES.length],next=SERVICES[(idx+1)%SERVICES.length];
+  setGal(s.ph.map(function(p){return {u:B+p,cap:d.t};}));
+  var rows=TECH.filter(function(r){return r.svc.indexOf(id)>-1;});
+  var tech=rows.length?('<h3 style="margin:34px 0 14px">'+t("Stroje a parametry","Machines and parameters")+'</h3>'+rows.map(function(r){var eq=r.eq.length?r.eq.map(function(e){return '<span class="k">'+esc(e)+'</span>';}).join(""):'<span class="k">'+esc(r.eqt[lang])+'</span>';return '<div class="mrow"><b>'+r[lang]+'</b>'+eq+'<p>'+r.p[lang]+'</p></div>';}).join("")):"";
+  var side=s.ph.length?'<div class="pgal">'+s.ph.slice(0,5).map(function(p,i){return phBtn(i,p,d.t);}).join("")+'</div>':'<div class="artph">'+svg(s.ico)+'</div>';
+  var rel=SERVICES.filter(function(x){return x.cat===s.cat&&x.id!==s.id;}).slice(0,3);
+  return ''+
+'<section class="dhead" style="--c:'+c+'">'+mesh()+'<div class="wrap dgrid" style="position:relative"><div>'+
+ '<div class="crumb"><a href="#/">'+t("Domů","Home")+'</a> / <a href="#/sluzby">'+t("Služby","Services")+'</a> / <span>'+d.t+'</span></div>'+
+ '<div class="bigic">'+svg(s.ico)+'</div><h1 style="font-size:clamp(2rem,4.4vw,3.4rem)">'+d.t+'</h1><p class="lead">'+d.d+'</p>'+
+ '<div class="cta-row"><button class="btn btn-p" data-rfq="'+s.id+'">'+t("Poptat tuto službu","Request this service")+' →</button><a class="btn btn-g" href="#/nastroje">'+t("Zkontrolovat rozměry dílu","Check part dimensions")+'</a></div></div>'+
+ '<div>'+side+'</div></div></section>'+
+'<section class="sec" style="--c:'+c+'"><div class="wrap dgrid"><div><h3 style="margin-bottom:14px">'+t("Co nabízíme","What we offer")+'</h3><ul class="checks">'+d.b.map(function(b,i){return '<li class="rv" style="--d:'+i*.06+'s">'+svg("ok")+'<span>'+b+'</span></li>';}).join("")+'</ul>'+tech+'</div>'+
+ '<div><h3 style="margin-bottom:14px">'+t("Související služby","Related services")+'</h3><div style="display:grid;gap:14px">'+(rel.length?rel:SERVICES.filter(function(x){return x.id!==s.id;}).slice(0,3)).map(svcCard).join("")+'</div></div></div>'+
+ '<div class="wrap" style="margin-top:44px"><div class="pn"><a href="#/sluzby/'+prev.id+'" style="--c:var('+catColor(prev.cat)+')"><small>← '+t("Předchozí","Previous")+'</small><b>'+L(prev).t+'</b></a><a href="#/sluzby/'+next.id+'" style="--c:var('+catColor(next.cat)+')"><small>'+t("Další","Next")+' →</small><b>'+L(next).t+'</b></a></div></div></section>';
+}
+
+function pgTech(){
+  var caps=[
+   {c:"--teal",n:t("Lakovací kabina Saima","Saima paint booth"),tag:"3,5 t",dims:[8500,4500,3500]},
+   {c:"--blue",n:t("Tryskací box","Blasting booth"),tag:t("ocelová drť","steel grit"),dims:[9000,4500,3500]}
+  ];
+  var dn=[t("Délka","Length"),t("Šířka","Width"),t("Výška","Height")];
+  var rows=TECH.map(function(r){var eq=r.eq.length?r.eq.map(function(e){return '<span class="k" style="--c:var('+catColor(r.g==="machining"?"machining":r.g==="welding"?"welding":r.g==="surface"?"surface":"sheet")+')">'+esc(e)+'</span>';}).join(""):'<span class="k">'+esc(r.eqt[lang])+'</span>';return '<tr><td>'+r[lang]+'</td><td>'+eq+'</td><td>'+r.p[lang]+'</td></tr>';}).join("");
+  return ''+
+'<section class="phead">'+mesh()+'<div class="wrap"><span class="eyebrow" style="--c:var(--violet)">'+t("Strojový park","Machinery")+'</span><h1>'+t("Technologie, na které se můžete spolehnout.","Technology you can rely on.")+'</h1><p class="lead">'+t("Stroje a parametry z naší provozovny. Parametry laseru a ohraňovacího lisu vám rádi sdělíme na vyžádání.","Machines and parameters from our plant. Laser and press-brake specifications are available on request.")+'</p></div></section>'+
+'<section class="wrap" style="padding-bottom:70px"><div class="tabs" id="ttabs">'+TGROUPS.map(function(g){return '<button class="chip'+(g.id===techTab?' on':'')+'" style="--c:var('+g.c+')" data-tab="'+g.id+'">'+g[lang]+'</button>';}).join("")+'</div><div class="tpanel" id="tpanel"></div></section>'+
+'<section class="sec" style="padding-top:0"><div class="wrap"><div class="sec-head rv"><div><span class="eyebrow" style="--c:var(--teal)">'+t("Kapacity v číslech","Capacity in numbers")+'</span><h2>'+t("Co všechno se k nám vejde.","What fits in our booths.")+'</h2></div></div><div class="grid3">'+
+ caps.map(function(cp,i){return '<div class="cap rv" style="--c:var('+cp.c+');--d:'+i*.08+'s"><h3>'+cp.n+' <span class="tag">'+cp.tag+'</span></h3>'+cp.dims.map(function(v,k){return '<div class="bar"><div><span>'+dn[k]+'</span><b>'+num(v)+' mm</b></div><u><i style="--w:'+(v/9000*100)+'%"></i></u></div>';}).join("")+'</div>';}).join("")+
+ '<div class="cap rv" style="--c:var(--orange);--d:.16s"><h3>'+t("Svařovací polohovadla","Welding positioners")+' <span class="tag">2,5 t</span></h3><div class="bar"><div><span>'+t("Nosnost","Capacity")+'</span><b>2 500 kg</b></div><u><i style="--w:71%"></i></u></div><p class="hint" style="margin-top:14px">'+t("Svařovna je vybavena mostovým jeřábem, svařujeme v oddělených boxech.","The welding shop has an overhead crane, welding is done in separate booths.")+'</p></div></div></div></section>'+
+'<section class="sec" style="padding-top:0"><div class="wrap"><div class="sec-head rv"><div><span class="eyebrow">'+t("Přehled","Overview")+'</span><h2>'+t("Kompletní seznam zařízení.","Full equipment list.")+'</h2></div></div><div class="tw rv"><table><thead><tr><th>'+t("Technologie","Technology")+'</th><th>'+t("Zařízení","Equipment")+'</th><th>'+t("Parametry / řízení","Parameters / control")+'</th></tr></thead><tbody>'+rows+'</tbody></table></div></div></section>'+
+'<section class="wrap">'+ctaBand()+'</section>';
+}
+
+function pgTools(){
+  return ''+
+'<section class="phead">'+mesh()+'<div class="wrap"><span class="eyebrow" style="--c:var(--orange)">'+t("Nástroje pro zákazníky","Tools for customers")+'</span><h1>'+t("Spočítejte si to dřív, než nám napíšete.","Work it out before you write to us.")+'</h1><p class="lead">'+t("Orientační kalkulačky z reálných parametrů našich zařízení. Pomohou vám rychle zjistit, zda se díl vejde do boxů a kolik váží.","Indicative calculators built on the real parameters of our equipment. They quickly tell you whether a part fits our booths and how much it weighs.")+'</p></div></section>'+
+'<section class="wrap" style="padding-bottom:70px"><div class="grid2" style="align-items:start">'+
+'<div class="calc rv"><span class="eyebrow" style="--c:var(--teal)">'+t("Kontrola rozměrů","Fit check")+'</span><h3>'+t("Vejde se díl k nám?","Will your part fit?")+'</h3><p class="hint">'+t("Ukázkové hodnoty můžete přepsat. Díl lze otočit, počítáme s nejvýhodnější orientací.","Example values can be overwritten. The part may be rotated, we assume the best orientation.")+'</p>'+
+ '<div class="frow"><div class="fld"><label for="fl">'+t("Délka (mm)","Length (mm)")+'</label><input id="fl" type="number" min="1" value="6000"></div><div class="fld"><label for="fw">'+t("Šířka (mm)","Width (mm)")+'</label><input id="fw" type="number" min="1" value="2000"></div><div class="fld"><label for="fh">'+t("Výška (mm)","Height (mm)")+'</label><input id="fh" type="number" min="1" value="1500"></div><div class="fld"><label for="fm">'+t("Hmotnost (kg)","Weight (kg)")+'</label><input id="fm" type="number" min="1" value="1800"></div></div><div id="fitout"></div><p class="hint" style="margin-top:14px">'+t("Orientační výsledek. Přípravky, zavěšení a manipulační vůle posoudíme s vámi při nabídce.","Indicative result. Fixtures, hanging and handling clearances are assessed with you when quoting.")+'</p></div>'+
+'<div class="calc rv" style="--d:.1s"><span class="eyebrow" style="--c:var(--violet)">'+t("Kalkulačka hmotnosti","Weight calculator")+'</span><h3>'+t("Kolik díl váží?","How much does it weigh?")+'</h3><div class="frow"><div class="fld"><label for="wm">'+t("Materiál","Material")+'</label><select id="wm"><option value="ocel">'+t("Ocel (7,85 g/cm³)","Steel (7.85 g/cm³)")+'</option><option value="nerez">'+t("Nerez (7,9 g/cm³)","Stainless (7.9 g/cm³)")+'</option><option value="hlinik">'+t("Hliník (2,7 g/cm³)","Aluminium (2.7 g/cm³)")+'</option><option value="litina">'+t("Litina (7,2 g/cm³)","Cast iron (7.2 g/cm³)")+'</option></select></div><div class="fld"><label for="ws">'+t("Tvar","Shape")+'</label><select id="ws"><option value="plate">'+t("Plech / deska","Plate / sheet")+'</option><option value="round">'+t("Kulatá tyč","Round bar")+'</option><option value="tube">'+t("Trubka","Tube")+'</option><option value="square">'+t("Čtyřhranná tyč","Square bar")+'</option></select></div></div><div class="frow" id="wf"></div><div id="wout"></div><p class="hint" style="margin-top:14px">'+t("Teoretická hmotnost z rozměrů a hustoty. Skutečná se může mírně lišit.","Theoretical weight from dimensions and density. The actual weight may differ slightly.")+'</p></div>'+
+'</div></section>'+
+'<section class="wrap">'+ctaBand()+'</section>';
+}
+
+function pgRefs(){
+  var gl=[{id:"all",cs:"Vše",en:"All"}].concat(GAL);
+  var cols=["--blue","--orange","--violet","--teal","--pink"];
+  var list=[];GAL.forEach(function(g){if(galCat==="all"||galCat===g.id)g.f.forEach(function(f){list.push({u:f,cap:L(g)});});});
+  setGal(list.map(function(x){return {u:B+x.u,cap:x.cap};}));
+  return ''+
+'<section class="phead">'+mesh()+'<div class="wrap"><span class="eyebrow" style="--c:var(--pink)">'+t("Reference","References")+'</span><h1>'+t("Vyrábíme pro české i zahraniční výrobce.","We make parts for Czech and international manufacturers.")+'</h1><p class="lead">'+t("Dodáváme komponenty, strojní součásti a konstrukční celky. Spolupracujeme s firmami v Německu a Dánsku.","We supply components, machine parts and assemblies. We work with companies in Germany and Denmark.")+'</p></div></section>'+
+'<section class="wrap" style="padding-bottom:60px"><div class="pgrid">'+PARTNERS.map(function(p,i){var ini=p.n.split(/\s+/).slice(0,2).map(function(w){return w[0];}).join("").toUpperCase();return '<div class="card pt glow rv" style="--c:var('+cols[i%5]+');--d:'+(i%5)*.05+'s"><span class="mono">'+esc(ini)+'</span><b>'+esc(p.n)+'</b>'+(p[lang]?'<span>'+p[lang]+'</span>':'')+'</div>';}).join("")+'</div></section>'+
+'<section class="wrap" style="padding-bottom:20px"><div class="sec-head"><div><span class="eyebrow">'+t("Ukázky realizací","Selected work")+'</span><h2>'+t("Co jsme vyrobili.","What we have built.")+'</h2></div></div><div class="chips" id="gchips" style="margin-bottom:22px">'+gl.map(function(g,i){return '<button class="chip'+(g.id===galCat?' on':'')+'" style="--c:var('+cols[i%5]+')" data-gal="'+g.id+'">'+g[lang]+'</button>';}).join("")+'</div><div class="gal" id="gal">'+list.map(function(g,i){return phBtn(i,g.u,g.cap);}).join("")+'</div></section>'+
+'<section class="wrap" style="margin-top:60px">'+ctaBand()+'</section>';
+}
+
+function pgAbout(){
+  return ''+
+'<section class="phead">'+mesh()+'<div class="wrap"><span class="eyebrow" style="--c:var(--orange)">'+t("O nás","About us")+'</span><h1>'+t("Rodinná firma s výrobou na Vysočině.","A family-run manufacturer in Vysočina.")+'</h1><p class="lead">'+t("Disponujeme kvalifikovaným personálem a moderními technologiemi a dokážeme realizovat téměř veškeré zakázky z oceli s dodáním v jakékoliv povrchové úpravě, včetně návrhu vlastního konstrukčního řešení.","We have qualified staff and modern technology and can deliver almost any steel job in any surface finish, including our own design engineering.")+'</p></div></section>'+
+'<section class="wrap" style="padding-bottom:70px"><div class="about"><div><p class="rv">'+t("Zaměřujeme se převážně na výrobu dílů zemědělských, stavebních, lesních a komunálních strojů. Podařilo se nám expandovat do zahraničí a v současnosti spolupracujeme s firmami v Německu a Dánsku.","We focus mainly on parts for agricultural, construction, forestry and municipal machinery. We have expanded abroad and currently work with companies in Germany and Denmark.")+'</p><p class="rv">'+t("Naším cílem je posouvat se k pokrokovějším, efektivnějším a ekologicky šetrnějším technologiím. Růst firmy nikdy nebude znamenat kompromis v kvalitě. Modernizujeme a automatizujeme výrobu, nakupujeme nové stroje splňující přísná kritéria bezpečnosti, přesnosti a kvality.","Our goal is to move towards more advanced, efficient and environmentally friendly technology. Growth will never mean a compromise on quality. We modernise and automate production and buy new machines that meet strict criteria for safety, precision and quality.")+'</p><div class="grid2" style="margin:26px 0">'+VALUES.map(function(v,i){return '<div class="card rv" style="--c:var('+v.c+');--d:'+i*.06+'s;padding:20px"><h3 style="font-size:1.02rem;margin-bottom:4px;color:var('+v.c+')">'+v[lang][0]+'</h3><p style="margin:0;font-size:.9rem;color:var(--ink2)">'+v[lang][1]+'</p></div>';}).join("")+'</div><div class="quote rv">'+t("Podnikání není pouze jednorázový obchod, ale budování partnerských vztahů se zákazníky a dodavateli. Chceme být vaším skutečným spolehlivým partnerem.","Business is not a one-off deal but the building of partnerships with customers and suppliers. We want to be your truly reliable partner.")+'</div></div>'+
+'<div><h3 style="margin-bottom:22px">'+t("Vznik a rozvoj","History and growth")+'</h3><div class="tl" id="tl">'+TIMELINE.map(function(x,i){return '<div class="ti rv" style="--c:var('+x.c+')"><b>'+x.y+'</b><p>'+x[lang]+'</p></div>';}).join("")+'</div></div></div></section>'+
+'<section class="wrap">'+ctaBand()+'</section>';
+}
+
+function pgContact(){
+  var cols=DEPTS;
+  return ''+
+'<section class="phead">'+mesh()+'<div class="wrap"><span class="eyebrow" style="--c:var(--teal)">'+t("Kontakt","Contact")+'</span><h1>'+t("Správný člověk pro každou otázku.","The right person for every question.")+'</h1><p class="lead">'+t("Obraťte se přímo na příslušné oddělení nebo pošlete poptávku přes formulář níže.","Contact the relevant department directly or send an inquiry through the form below.")+'</p></div></section>'+
+'<section class="wrap" style="padding-bottom:30px"><div class="cgrid"><div class="company rv"><span class="pill status"></span><h2 style="font-size:1.7rem;margin:18px 0 4px">KOVOVÝROBA ČEKAL s.r.o.</h2><div style="color:#9ea6d6">'+t("Sídlo a provozovna","Registered office and plant")+'</div><dl><dt>'+t("Adresa","Address")+'</dt><dd>K Silu 2452<br>393 01 Pelhřimov</dd><dt>'+t("Provozní doba","Hours")+'</dt><dd>'+t("Po–Pá 6:00–15:00","Mon–Fri 6:00 am–3:00 pm")+'</dd><dt>Tel.</dt><dd>+420 603 112 797<br>565 333 111 <span style="color:#9ea6d6;font-weight:500">'+t("(provozovna)","(plant)")+'</span></dd><dt>E-mail</dt><dd>info@kovovyrobacekal.cz</dd><dt>IČ / DIČ</dt><dd>28149319 / CZ28149319</dd><dt>'+t("Rejstřík","Register")+'</dt><dd>'+t("Krajský obchodní soud v Českých Budějovicích, oddíl C, vložka 21465 (10. 1. 2013)","Regional Commercial Court in České Budějovice, Section C, File 21465 (10 Jan 2013)")+'</dd></dl></div>'+
+ '<div class="map rv" style="--d:.1s"><iframe title="Map" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=15.2186%2C49.4036%2C15.2346%2C49.4086&amp;layer=mapnik&amp;marker=49.4061687%2C15.2266062"></iframe><div class="ml"><a href="https://www.google.com/maps/place/KOVOV%C3%9DROBA+%C4%8CEKAL+s.r.o./@49.4061687,15.2240313,17z" target="_blank" rel="noopener">Google Maps</a><a href="https://frame.mapy.cz/s/lopazukajo" target="_blank" rel="noopener">Mapy.cz</a></div></div></div></section>'+
+'<section class="wrap" style="padding:30px 18px"><div class="who rv"><div><span class="eyebrow">'+t("Rychlý rozcestník","Quick guide")+'</span><h3 style="margin:0">'+t("Na koho se obrátit?","Who should you contact?")+'</h3></div><div class="chips" id="topics">'+TOPICS.map(function(x,i){return '<button class="chip" style="--c:var(--blue)" data-topic="'+i+'">'+x[lang]+'</button>';}).join("")+'</div></div></section>'+
+'<section class="wrap" style="padding-bottom:70px"><div class="grid3" id="depts">'+cols.map(function(d,i){return '<div class="card dept glow rv" id="d-'+d.id+'" style="--c:var('+d.c+');--d:'+(i%3)*.06+'s"><span class="role">'+d.role[lang]+'</span><h3>'+d.n+'</h3><div class="cp"><a href="tel:'+d.ph.replace(/\s/g,"")+'">'+d.ph+'</a><button data-copy="'+d.ph+'">'+t("Kopírovat","Copy")+'</button></div><div class="cp"><a href="mailto:'+d.em+'">'+d.em+'</a><button data-copy="'+d.em+'">'+t("Kopírovat","Copy")+'</button></div></div>';}).join("")+'</div></section>'+
+'<section class="sec" id="poptavka" style="background:var(--bg3)"><div class="wrap fgrid"><div><span class="eyebrow" style="--c:var(--pink)">'+t("Poptávka","Inquiry")+'</span><h2>'+t("Nezávazná poptávka.","Request a quote.")+'</h2><p class="lead">'+t("Popište, co potřebujete vyrobit. Cenovou nabídku zpracujeme bezplatně.","Describe what you need manufactured. We prepare the quotation free of charge.")+'</p><ul class="checks" style="margin-top:22px;--c:var(--teal)"><li>'+svg("ok")+t("Bezplatné zpracování cenové nabídky","Free price quotation")+'</li><li>'+svg("ok")+t("Poradenství před realizací zakázky","Advice before production")+'</li><li>'+svg("ok")+t("Možnost přiložit výkres nebo 3D model","Attach a drawing or 3D model")+'</li></ul></div><div class="calc"><form id="rfq" novalidate>'+
+ '<div class="frow" style="grid-template-columns:1fr 1fr"><div class="fld"><label for="f-name">'+t("Jméno a příjmení *","Full name *")+'</label><input id="f-name" type="text" autocomplete="name"><div class="err">'+t("Toto pole je povinné.","This field is required.")+'</div></div><div class="fld"><label for="f-co">'+t("Firma","Company")+'</label><input id="f-co" type="text" autocomplete="organization"></div></div>'+
+ '<div class="frow" style="grid-template-columns:1fr 1fr"><div class="fld"><label for="f-em">E-mail *</label><input id="f-em" type="email" autocomplete="email"><div class="err">'+t("Zadejte platný e-mail.","Enter a valid e-mail.")+'</div></div><div class="fld"><label for="f-ph">'+t("Telefon","Phone")+'</label><input id="f-ph" type="tel" autocomplete="tel"></div></div>'+
+ '<div class="fld"><label>'+t("Požadované služby a technologie","Services and technologies")+'</label><div class="checks2" id="fchecks"></div></div>'+
+ '<div class="fld"><label for="f-note">'+t("Poznámka, rozměry, množství","Notes, dimensions, quantity")+'</label><textarea id="f-note" placeholder="'+t("Materiál, rozměry dílu, počet kusů, povrchová úprava…","Material, part dimensions, quantity, surface finish…")+'"></textarea></div>'+
+ '<div class="frow" style="grid-template-columns:1fr 1fr"><div class="fld"><label for="f-date">'+t("Požadovaný termín","Required deadline")+'</label><input id="f-date" type="text" placeholder="'+t("např. do konce března","e.g. by end of March")+'"></div><div class="fld"><label for="f-dept">'+t("Komu poptávku adresovat","Address to")+'</label><select id="f-dept">'+DEPTS.map(function(d){return '<option value="'+d.id+'">'+d.role[lang]+' – '+d.n+'</option>';}).join("")+'</select></div></div>'+
+ '<div class="fld"><label class="file" id="fdrop" for="f-file"><input id="f-file" type="file" multiple accept=".pdf,.dwg,.dxf,.step,.stp,.igs,.iges,.stl,.png,.jpg,.jpeg,.zip,.xlsx,.docx">'+t("Přetáhněte sem výkres nebo klikněte","Drop a drawing here or click")+'<small style="display:block;color:var(--ink3);font-weight:500">PDF, DWG, DXF, STEP, IGES, STL, ZIP</small></label><div class="hint" id="flist" style="margin-top:6px"></div></div>'+
+ '<label class="consent"><input id="f-ok" type="checkbox"><span>'+t("Souhlasím se zpracováním osobních údajů za účelem vyřízení poptávky.","I agree to the processing of my personal data for the purpose of handling this inquiry.")+'</span></label><div class="fld" id="cerr"><div class="err">'+t("Pro odeslání je nutný souhlas.","Consent is required to submit.")+'</div></div>'+
+ '<button class="btn btn-p" type="submit">'+t("Odeslat poptávku","Send inquiry")+' →</button></form>'+
+ '<div class="okp" id="okp"><div class="big-ok">'+svg("ok")+'</div><h3>'+t("Poptávka je připravena k odeslání","Your inquiry is ready to send")+'</h3><p>'+t("Otevřeli jsme vám e-mail s vyplněnou poptávkou, stačí ji odeslat. Pokud se neotevřel, použijte tlačítko níže.","We opened an e-mail with your inquiry filled in, just press send. If it did not open, use the button below.")+'</p><pre id="okpre"></pre><p class="hint" id="okfiles" style="margin-top:10px"></p><div class="cta-row" style="margin-top:14px"><a class="btn btn-p btn-sm" id="okmail" href="#">'+t("Otevřít e-mail","Open e-mail")+'</a><button class="btn btn-g btn-sm" id="okcopy" type="button">'+t("Kopírovat text","Copy text")+'</button><button class="btn btn-g btn-sm" id="oknew" type="button">'+t("Nová poptávka","New inquiry")+'</button></div></div></div></div></section>';
+}
+
+/* ---------- COMPONENTS (post-render) ---------- */
+function renderRoute(){
+  var el=$("#rb");if(!el)return;
+  var chips=ROUTE.map(function(id){var o=opt(id),on=routeSel[id],c=catColor(o.cat);return '<button type="button" class="chip'+(on?' on':'')+'" style="--c:var('+c+')" data-rb="'+id+'" aria-pressed="'+(on?"true":"false")+'">'+svg(o.ico)+o.lab()+'</button>';}).join("");
+  var sel=ROUTE.filter(function(id){return routeSel[id];});
+  var pipe=sel.length?'<ol>'+sel.map(function(id,i){var o=opt(id);return '<li style="animation-delay:'+i*.05+'s"><span class="nd" style="--c:var('+catColor(o.cat)+')">'+(i+1)+'</span><b>'+o.lab()+'</b></li>';}).join("")+'</ol>':'<p class="empty">'+t("Vyberte alespoň jeden krok.","Pick at least one step.")+'</p>';
+  el.innerHTML='<div><span class="eyebrow" style="--c:var(--violet)">'+t("Sestavte si zakázku","Build your order")+'</span><h2 style="font-size:clamp(1.6rem,3vw,2.3rem)">'+t("Jakou cestou má díl projít?","What route should the part take?")+'</h2><p class="lead" style="font-size:1rem">'+t("Označte kroky, které potřebujete. Zakázku pak pošlete jedním klikem s předvyplněným výběrem.","Tick the steps you need. Then send the order in one click with your selection pre-filled.")+'</p><div class="chips">'+chips+'</div><p class="ex">'+t("Předvolený výběr je jen příklad.","The preselected choice is just an example.")+'</p></div><div class="pipe"><b style="font-family:var(--display);font-size:1.1rem;margin-bottom:10px">'+t("Vaše výrobní cesta","Your production route")+' · '+sel.length+' '+(lang==="en"?(sel.length===1?"step":"steps"):(sel.length===1?"krok":sel.length>1&&sel.length<5?"kroky":"kroků"))+'</b>'+pipe+'<button class="btn btn-p" data-rbgo type="button"'+(sel.length?"":" disabled")+'>'+t("Poptat tuto cestu","Request this route")+' →</button></div>';
+}
+function renderProc(){
+  var el=$("#proc");if(!el)return;
+  var s=STEPS[procI];
+  el.innerHTML='<div class="ptabs">'+STEPS.map(function(x,i){return '<button class="ptab'+(i===procI?' on':'')+'" style="--c:var('+x.c+')" data-proc="'+i+'"><span>'+(i+1)+'</span>'+x[lang][0]+'</button>';}).join("")+'</div><div class="ppanel'+(procStop?' stop':'')+'" style="--c:var('+s.c+')"><div class="big">0'+(procI+1)+'</div><h3>'+s[lang][0]+'</h3><p>'+s[lang][1]+'</p><div class="pbar"><i></i></div></div>';
+}
+var procStop=false;
+function startProc(){
+  procStop=false;
+  var tm=setInterval(function(){if(procStop||!$("#proc"))return;procI=(procI+1)%STEPS.length;renderProc();},6000);
+  timers.push(tm);
+}
+function renderSvc(){
+  var chips=$("#chips");if(!chips)return;
+  chips.innerHTML=CATS.map(function(c){return '<button class="chip'+(c.id===svcCat?' on':'')+'" style="--c:var('+c.c+')" data-cat="'+c.id+'">'+c[lang]+'</button>';}).join("");
+  var q=svcQ.trim().toLowerCase();
+  var list=SERVICES.filter(function(s){
+    if(svcCat!=="all"&&s.cat!==svcCat)return false;
+    if(!q)return true;
+    var h=(s.cs.t+" "+s.en.t+" "+s.cs.d+" "+s.en.d+" "+s.cs.b.join(" ")+" "+s.en.b.join(" ")+" "+s.kw).toLowerCase();
+    return q.split(/\s+/).every(function(w){return h.indexOf(w)>-1;});
+  });
+  $("#sg").innerHTML=list.map(svcCard).join("");
+  $("#se").style.display=list.length?"none":"block";
+  $("#cnt").textContent=list.length+" / "+SERVICES.length+" "+t("služeb","services");
+  initReveal($("#sg"));
+}
+function renderTechPanel(){
+  var p=$("#tpanel");if(!p)return;
+  var g=TGROUPS.filter(function(x){return x.id===techTab;})[0];
+  var rows=TECH.filter(function(r){return r.g===techTab;});
+  setGal(g.ph.map(function(u){return {u:B+u,cap:g[lang]};}));
+  p.style.setProperty("--c","var("+g.c+")");
+  p.innerHTML='<div>'+rows.map(function(r){var eq=r.eq.length?r.eq.map(function(e){return '<span class="k" style="--c:var('+g.c+')">'+esc(e)+'</span>';}).join(""):'<span class="k" style="--c:var('+g.c+')">'+esc(r.eqt[lang])+'</span>';var l=r.svc.map(function(id){var s=svcById(id);return '<a href="#/sluzby/'+id+'" style="color:var('+g.c+');font-weight:700;font-size:.85rem;margin-right:12px">'+L(s).t+' →</a>';}).join("");return '<div class="mrow rv in"><b>'+r[lang]+'</b>'+eq+'<p>'+r.p[lang]+'</p><p>'+l+'</p></div>';}).join("")+'</div><div class="pgal">'+g.ph.slice(0,5).map(function(u,i){return phBtn(i,u,g[lang]).replace("rv","rv in");}).join("")+'</div>';
+}
+function initFit(){
+  if(!$("#fit")&&!$("#fitout"))return;
+  var run=function(){
+    var v=["fl","fw","fh","fm"].map(function(i){return parseFloat($("#"+i).value);});
+    var out=$("#fitout");
+    if(v.some(function(x){return !(x>0);})){out.innerHTML='<div class="res"><small>'+t("Zadejte všechny rozměry a hmotnost.","Enter all dimensions and weight.")+'</small></div>';return;}
+    var part=v.slice(0,3).sort(function(a,b){return b-a;}),kg=v[3];
+    var mach=[
+      {n:t("Lakovací kabina Saima","Saima paint booth"),box:[8500,4500,3500],w:3500},
+      {n:t("Tryskací box","Blasting booth"),box:[9000,4500,3500],w:0},
+      {n:t("Svařovací polohovadlo","Welding positioner"),box:null,w:2500}
+    ];
+    out.innerHTML=mach.map(function(m){
+      var okD=m.box?part.every(function(p,i){return p<=m.box[i];}):true,okW=m.w?kg<=m.w:true,ok=okD&&okW;
+      var bars=m.box?part.map(function(p,i){var pc=p/m.box[i]*100;return '<div class="bar'+(pc>100?' over in':' in')+'"><div><span>'+num(p)+' mm</span><b>'+num(m.box[i])+' mm</b></div><u><i style="--w:'+Math.min(100,pc)+'%"></i></u></div>';}).join(""):"";
+      var wb=m.w?'<div class="bar'+(kg>m.w?' over in':' in')+'"><div><span>'+num(kg)+' kg</span><b>'+num(m.w)+' kg</b></div><u><i style="--w:'+Math.min(100,kg/m.w*100)+'%"></i></u></div>':"";
+      return '<div class="res '+(ok?'ok':'no')+'"><div class="rh"><b>'+m.n+'</b><span class="badge">'+(ok?t("Vejde se","Fits"):(okD?t("Příliš těžké","Too heavy"):t("Nevejde se","Does not fit")))+'</span></div>'+bars+wb+'</div>';
+    }).join("");
+  };
+  $$("#fl,#fw,#fh,#fm").forEach(function(i){i.addEventListener("input",run);});run();
+}
+var DENS={ocel:7.85,nerez:7.9,hlinik:2.7,litina:7.2};
+var WFIELDS={plate:[["L","Délka (mm)","Length (mm)"],["W","Šířka (mm)","Width (mm)"],["T","Tloušťka (mm)","Thickness (mm)"]],round:[["D","Průměr (mm)","Diameter (mm)"],["L","Délka (mm)","Length (mm)"]],tube:[["D","Vnější průměr (mm)","Outer diameter (mm)"],["S","Tloušťka stěny (mm)","Wall thickness (mm)"],["L","Délka (mm)","Length (mm)"]],square:[["A","Strana (mm)","Side (mm)"],["L","Délka (mm)","Length (mm)"]]};
+function initWeight(){
+  var sel=$("#ws");if(!sel)return;
+  $("#wm").value=wf.mat;sel.value=wf.shape;
+  var fields=function(){
+    $("#wf").innerHTML=WFIELDS[wf.shape].map(function(f){return '<div class="fld"><label for="wf-'+f[0]+'">'+(lang==="en"?f[2]:f[1])+'</label><input id="wf-'+f[0]+'" data-k="'+f[0]+'" type="number" min="0" step="any" value="'+wf.v[f[0]]+'"></div>';}).join("")+'<div class="fld"><label for="wq">'+t("Počet kusů","Quantity")+'</label><input id="wq" type="number" min="1" step="1" value="'+wf.qty+'"></div>';
+    $$("#wf input").forEach(function(i){i.addEventListener("input",calc);});
+    calc();
+  };
+  var calc=function(){
+    $$("#wf input[data-k]").forEach(function(i){wf.v[i.dataset.k]=parseFloat(i.value);});
+    wf.qty=Math.max(1,parseInt($("#wq").value,10)||1);
+    var v=wf.v,vol=0,bad=false;
+    if(wf.shape==="plate")vol=v.L*v.W*v.T;
+    else if(wf.shape==="round")vol=Math.PI/4*v.D*v.D*v.L;
+    else if(wf.shape==="square")vol=v.A*v.A*v.L;
+    else{bad=!(v.D>2*v.S);vol=Math.PI/4*(v.D*v.D-Math.pow(v.D-2*v.S,2))*v.L;}
+    var kg=vol*DENS[wf.mat]/1e6,out=$("#wout");
+    if(!(kg>0)||bad){out.innerHTML='<div class="res"><small>'+(bad?t("Stěna musí být menší než polovina průměru.","Wall must be less than half the diameter."):t("Zadejte kladné rozměry.","Enter positive dimensions."))+'</small></div>';return;}
+    var chips=[[2500,t("polohovadlo","positioner")],[3500,t("lakovací kabina","paint booth")]].map(function(x){return '<span class="k" style="--c:var('+(kg<=x[0]?'--teal':'--pink')+')">'+(kg<=x[0]?'✓ ':'✕ ')+x[1]+' '+num(x[0])+' kg</span>';}).join("");
+    out.innerHTML='<div class="res"><small style="margin:0">'+t("Hmotnost 1 kusu","Weight per piece")+'</small><div class="kg grad">'+num(kg,kg<10?2:1)+' kg</div>'+(wf.qty>1?'<b>'+t("Celkem","Total")+' '+wf.qty+' × = '+num(kg*wf.qty,1)+' kg</b><br>':"")+'<div style="margin-top:10px">'+chips+'</div></div>';
+  };
+  $("#wm").addEventListener("change",function(){wf.mat=this.value;calc();});
+  sel.addEventListener("change",function(){wf.shape=this.value;fields();});
+  fields();
+}
+function initForm(){
+  var f=$("#rfq");if(!f)return;
+  var box=$("#fchecks");
+  box.innerHTML=OPTS.map(function(o){return '<label class="ck" style="--c:var('+catColor(o.cat)+')"><input type="checkbox" value="'+o.id+'"'+(rfqSel[o.id]?" checked":"")+'><span>'+o.lab()+'</span></label>';}).join("");
+  var fi=$("#f-file"),drop=$("#fdrop");
+  fi.addEventListener("change",function(){$("#flist").textContent=[].map.call(fi.files,function(x){return x.name;}).join(", ");});
+  ["dragover","dragenter"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add("drag");});});
+  ["dragleave","drop"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove("drag");if(ev==="drop"&&e.dataTransfer&&e.dataTransfer.files.length){try{fi.files=e.dataTransfer.files;}catch(x){}fi.dispatchEvent(new Event("change"));}});});
+  var last="";
+  f.addEventListener("submit",function(e){
+    e.preventDefault();
+    var name=$("#f-name").value.trim(),em=$("#f-em").value.trim();
+    var a=name.length>1,b=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em),c=$("#f-ok").checked;
+    $("#f-name").closest(".fld").classList.toggle("bad",!a);$("#f-em").closest(".fld").classList.toggle("bad",!b);$("#cerr").classList.toggle("bad",!c);
+    if(!(a&&b&&c)){var bad=$(".fld.bad input");if(bad)bad.focus();return;}
+    var dep=DEPTS.filter(function(d){return d.id===$("#f-dept").value;})[0]||DEPTS[0];
+    var sv=$$("#fchecks input:checked").map(function(i){return opt(i.value).lab();});
+    var files=[].map.call(fi.files,function(x){return x.name;});
+    var lines=[t("Jméno","Name")+": "+name,t("Firma","Company")+": "+($("#f-co").value.trim()||"–"),"E-mail: "+em,t("Telefon","Phone")+": "+($("#f-ph").value.trim()||"–"),t("Služby","Services")+": "+(sv.length?sv.join(", "):t("neurčeno / poradit","not specified / advise me")),t("Termín","Deadline")+": "+($("#f-date").value.trim()||"–"),t("Poznámka","Notes")+": "+($("#f-note").value.trim()||"–")];
+    if(files.length)lines.push(t("Soubory k přiložení: ","Files to attach: ")+files.join(", "));
+    last=lines.join("\n");
+    var subj=t("Poptávka z webu","Inquiry from website")+" – "+name+($("#f-co").value.trim()?" ("+$("#f-co").value.trim()+")":"");
+    var href="mailto:"+dep.em+"?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(last);
+    $("#okpre").textContent=last;$("#okmail").setAttribute("href",href);
+    $("#okfiles").textContent=files.length?t("Soubory je potřeba přiložit ručně: ","Please attach files manually: ")+files.join(", "):"";
+    f.style.display="none";$("#okp").style.display="block";
+    window.location.href=href;
+  });
+  $("#okcopy").addEventListener("click",function(){copyText(last,this);});
+  $("#oknew").addEventListener("click",function(){f.reset();$("#flist").textContent="";$("#okp").style.display="none";f.style.display="block";});
+}
+function copyText(txt,btn){
+  var old=btn.textContent,done=function(){btn.textContent=t("Zkopírováno","Copied");setTimeout(function(){btn.textContent=old;},1400);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){fb();});}else fb();
+  function fb(){var ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}catch(e){}document.body.removeChild(ta);}
+}
+
+/* ---------- COMMON BEHAVIOUR ---------- */
+function initReveal(root){
+  var els=$$(".rv:not(.in)",root||view);
+  if(!("IntersectionObserver" in window)||reduce){els.forEach(function(e){e.classList.add("in");});return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:.1,rootMargin:"0px 0px -5% 0px"});
+  els.forEach(function(e){io.observe(e);});
+}
+function initCount(){
+  $$("[data-count]",view).forEach(function(el){
+    var to=parseFloat(el.dataset.count),dec=+el.dataset.dec||0,suf=el.dataset.suf||"";
+    if(reduce||!("IntersectionObserver" in window))return;
+    var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();var t0=performance.now();(function step(n){var p=Math.min(1,(n-t0)/1400),e=1-Math.pow(1-p,3);el.textContent=num(to*e,dec)+suf;if(p<1)requestAnimationFrame(step);})(t0);}},{threshold:.5});
+    io.observe(el);
+  });
+}
+function pragueNow(){
+  var p={};try{new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Prague",weekday:"short",hour:"numeric",minute:"numeric",hourCycle:"h23"}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value;});}catch(e){return null;}
+  return {wd:p.weekday,m:(+p.hour)*60+(+p.minute)};
+}
+function updateStatus(){
+  var n=pragueNow(),open=!!n&&["Mon","Tue","Wed","Thu","Fri"].indexOf(n.wd)>-1&&n.m>=360&&n.m<900;
+  $$(".status").forEach(function(el){el.classList.toggle("open",open);el.innerHTML='<i></i>'+(open?t("Právě otevřeno · do 15:00","Open now · until 3:00 pm"):t("Zavřeno · Po–Pá 6:00–15:00","Closed · Mon–Fri 6:00 am–3:00 pm"));});
+}
+function openRfq(ids){rfqSel={};ids.forEach(function(i){rfqSel[i]=1;});location.hash="#/kontakt/poptavka";}
+
+/* ---------- LIGHTBOX ---------- */
+var lbI=0;
+function lbShow(){var it=curGal[lbI];if(!it)return;$("#lbi").src=it.u;$("#lbc").textContent=it.cap+"  ·  "+(lbI+1)+" / "+curGal.length;}
+function lbOpen(i){lbI=i;lbShow();$("#lb").classList.add("on");}
+function lbClose(){$("#lb").classList.remove("on");$("#lbi").removeAttribute("src");}
+
+/* ---------- ROUTER ---------- */
+var view=$("#view");
+var NAV=[["sluzby",["Služby","Services"]],["technologie",["Technologie","Technology"]],["nastroje",["Nástroje","Tools"]],["reference",["Reference","References"]],["o-nas",["O nás","About"]],["kontakt",["Kontakt","Contact"]]];
+var TITLES={"":["Precizní kovovýroba Pelhřimov","Precision metal fabrication, Pelhřimov"],sluzby:["Služby","Services"],technologie:["Technologie","Technology"],nastroje:["Nástroje","Tools"],reference:["Reference","References"],"o-nas":["O nás","About us"],kontakt:["Kontakt a poptávka","Contact and inquiry"]};
+function seg(){return location.hash.replace(/^#\/?/,"").split("?")[0].split("/").filter(Boolean);}
+function chrome(a){
+  $("#nav").innerHTML=NAV.map(function(n){return '<a href="#/'+n[0]+'" class="'+(n[0]===a?"on":"")+'">'+n[1][lang==="en"?1:0]+'</a>';}).join("");
+  $("#navcta").textContent=t("Poptávka","Request a quote");$("#fab").textContent=t("Poptávka","Request a quote")+" →";
+  $$(".lang button").forEach(function(b){b.classList.toggle("on",b.dataset.lang===lang);});
+  $("#themebtn").innerHTML=svg(document.documentElement.getAttribute("data-theme")==="dark"||(!document.documentElement.getAttribute("data-theme")&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"sun":"moon");
+  document.documentElement.lang=lang;
+  $("#foot").innerHTML='<div class="wrap"><div class="cols"><div><b>KOVOVÝROBA ČEKAL s.r.o.</b>K Silu 2452, 393 01 Pelhřimov<br>IČ 28149319 · DIČ CZ28149319<br><span style="font-size:.84rem">'+t("Krajský obchodní soud v Českých Budějovicích, oddíl C, vložka 21465 (10. 1. 2013)","Regional Commercial Court in České Budějovice, Section C, File 21465 (10 Jan 2013)")+'</span></div><div><b>'+t("Stránky","Pages")+'</b>'+NAV.map(function(n){return '<a href="#/'+n[0]+'">'+n[1][lang==="en"?1:0]+'</a>';}).join("")+'</div><div><b>'+t("Služby","Services")+'</b>'+["laser","cnc","weld","paint","repair"].map(function(id){return '<a href="#/sluzby/'+id+'">'+L(svcById(id)).t+'</a>';}).join("")+'</div><div><b>'+t("Kontakt","Contact")+'</b><a href="tel:+420603112797">+420 603 112 797</a><a href="mailto:info@kovovyrobacekal.cz">info@kovovyrobacekal.cz</a><span>'+t("Po–Pá 6:00–15:00","Mon–Fri 6:00 am–3:00 pm")+'</span><a href="https://www.facebook.com/kovovyrobacekal" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/kovovyroba_cekal/" target="_blank" rel="noopener">Instagram</a></div></div><div class="bot"><span>© '+new Date().getFullYear()+' KOVOVÝROBA ČEKAL s.r.o.</span><span>'+t("Zemědělská · lesnická · stavební · komunální technika","Agricultural · forestry · construction · municipal machinery")+'</span></div></div>';
+}
+function render(keep){
+  timers.forEach(clearInterval);timers=[];
+  var s=seg(),a=s[0]||"",y=window.scrollY;
+  var h="";
+  switch(a){
+    case "":h=pgHome();break;
+    case "sluzby":h=s[1]?pgDetail(s[1]):pgServices();break;
+    case "technologie":h=pgTech();break;
+    case "nastroje":h=pgTools();break;
+    case "reference":h=pgRefs();break;
+    case "o-nas":h=pgAbout();break;
+    case "kontakt":h=pgContact();break;
+    default:h=pgHome();a="";
+  }
+  view.innerHTML=h;
+  view.classList.remove("enter");void view.offsetWidth;if(!keep)view.classList.add("enter");
+  chrome(a);
+  var tt=(s[0]==="sluzby"&&s[1]&&svcById(s[1]))?L(svcById(s[1])).t:TITLES[a]?TITLES[a][lang==="en"?1:0]:"";
+  document.title=(tt?tt+" | ":"")+"KOVOVÝROBA ČEKAL s.r.o.";
+  $("#fab").classList.toggle("hide",a==="kontakt");
+  if(a==="")renderRoute(),renderProc(),startProc();
+  if(a==="sluzby"&&!s[1]){renderSvc();$("#q").addEventListener("input",function(e){svcQ=e.target.value;renderSvc();});}
+  if(a==="technologie")renderTechPanel();
+  if(a==="nastroje"){initFit();initWeight();}
+  if(a==="kontakt")initForm();
+  initReveal();initCount();updateStatus();
+  if(keep){window.scrollTo(0,y);}
+  else if(a==="kontakt"&&s[1]==="poptavka"){setTimeout(function(){var e=$("#poptavka");if(e)e.scrollIntoView({behavior:reduce?"auto":"smooth"});},60);}
+  else window.scrollTo(0,0);
+  onScroll();
+}
+
+/* ---------- EVENTS ---------- */
+document.addEventListener("click",function(e){
+  var T=e.target,m;
+  if((m=T.closest("[data-lang]"))){lang=m.dataset.lang;try{localStorage.setItem("kc_lang",lang);}catch(x){}render(true);return;}
+  if(T.closest("[data-theme-toggle]")){var cur=document.documentElement.getAttribute("data-theme"),dark=cur?cur==="dark":(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);var nx=dark?"light":"dark";document.documentElement.setAttribute("data-theme",nx);try{localStorage.setItem("kc_theme",nx);}catch(x){}chrome(seg()[0]||"");return;}
+  if(T.closest("[data-burger]")){var o=$("#nav").classList.toggle("open");T.closest("[data-burger]").setAttribute("aria-expanded",o?"true":"false");return;}
+  if(T.closest("#nav a")){$("#nav").classList.remove("open");}
+  if((m=T.closest("[data-cat]"))){svcCat=m.dataset.cat;renderSvc();return;}
+  if((m=T.closest("[data-gal]"))){galCat=m.dataset.gal;render(true);return;}
+  if((m=T.closest("[data-tab]"))){techTab=m.dataset.tab;$$("#ttabs .chip").forEach(function(c){c.classList.toggle("on",c.dataset.tab===techTab);});renderTechPanel();return;}
+  if((m=T.closest("[data-rb]"))){var id=m.dataset.rb;if(routeSel[id])delete routeSel[id];else routeSel[id]=1;renderRoute();return;}
+  if(T.closest("[data-rbgo]")){openRfq(ROUTE.filter(function(i){return routeSel[i];}));return;}
+  if((m=T.closest("[data-proc]"))){procI=+m.dataset.proc;procStop=true;renderProc();return;}
+  if((m=T.closest("[data-rfq]"))){openRfq([m.dataset.rfq]);return;}
+  if((m=T.closest("[data-copy]"))){copyText(m.dataset.copy,m);return;}
+  if((m=T.closest("[data-topic]"))){var tp=TOPICS[+m.dataset.topic];$$("#topics .chip").forEach(function(c){c.classList.toggle("on",c===m);});$$(".dept").forEach(function(d){d.classList.remove("hl");});tp.d.forEach(function(id,i){var el=$("#d-"+id);if(el){el.classList.add("hl");if(i===0)el.scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"});}});return;}
+  if((m=T.closest("[data-strip]"))){var st=$("#strip");if(st)st.scrollBy({left:+m.dataset.strip*330,behavior:"smooth"});return;}
+  if((m=T.closest("[data-lb]"))){lbOpen(+m.dataset.lb);return;}
+  if(T.closest("[data-lbx]")||T===$("#lb")){lbClose();return;}
+  if(T.closest("[data-lbp]")){lbI=(lbI-1+curGal.length)%curGal.length;lbShow();return;}
+  if(T.closest("[data-lbn]")){lbI=(lbI+1)%curGal.length;lbShow();return;}
+});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"){lbClose();$("#nav").classList.remove("open");}
+  if($("#lb").classList.contains("on")){if(e.key==="ArrowLeft")$("[data-lbp]").click();if(e.key==="ArrowRight")$("[data-lbn]").click();}
+});
+document.addEventListener("pointermove",function(e){
+  var g=e.target.closest&&e.target.closest(".glow");if(!g)return;
+  var r=g.getBoundingClientRect();g.style.setProperty("--mx",(e.clientX-r.left)+"px");g.style.setProperty("--my",(e.clientY-r.top)+"px");
+},{passive:true});
+function onScroll(){
+  var y=window.scrollY,h=document.documentElement.scrollHeight-innerHeight;
+  $("#prog").style.width=(h>0?y/h*100:0)+"%";
+  $("#hdr").classList.toggle("sc",y>8);
+  $("#fab").classList.toggle("show",y>500&&!$("#fab").classList.contains("hide"));
+  var tl=$("#tl");if(tl){var r=tl.getBoundingClientRect(),p=Math.max(0,Math.min(1,(innerHeight*.65-r.top)/r.height));tl.style.setProperty("--p",p);}
+}
+window.addEventListener("scroll",onScroll,{passive:true});
+window.addEventListener("hashchange",function(){render(false);});
+setInterval(updateStatus,60000);
+render(false);
+})();
+</script>
+</body>
+</html>
